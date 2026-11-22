@@ -23,4 +23,8 @@ public class PatientResponse {
 
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dateOfBirth;
+
+    private String email;
+
+    private String phoneNumber;
 }

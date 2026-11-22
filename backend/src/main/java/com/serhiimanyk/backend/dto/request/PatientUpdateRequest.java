@@ -9,6 +9,8 @@ import lombok.Setter;
 public class PatientUpdateRequest extends PatientRequest {
 
     @Size(min = 6, max = 100, message = "{Size.patient.password}")
-    private String password;
+    private String newPassword;
+
+    private String currentPassword;
 
 }

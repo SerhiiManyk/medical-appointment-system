@@ -122,4 +122,12 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
     }
+
+    @ExceptionHandler(InvalidPasswordChangeRequestException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidPasswordChangeRequestException(InvalidPasswordChangeRequestException exception, HttpServletRequest request){
+
+        ErrorResponse response = buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage(), request);
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
 }

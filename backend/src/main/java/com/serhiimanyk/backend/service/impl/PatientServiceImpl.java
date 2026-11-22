@@ -4,6 +4,8 @@ import com.serhiimanyk.backend.dto.request.PatientUpdateRequest;
 import com.serhiimanyk.backend.entity.Patient;
 import com.serhiimanyk.backend.enums.Role;
 import com.serhiimanyk.backend.exception.EmailAlreadyExistsException;
+import com.serhiimanyk.backend.exception.InvalidCredentialsException;
+import com.serhiimanyk.backend.exception.InvalidPasswordChangeRequestException;
 import com.serhiimanyk.backend.exception.PatientNotFoundException;
 import com.serhiimanyk.backend.mapper.PatientMapper;
 import com.serhiimanyk.backend.repository.PatientRepository;
@@ -18,6 +20,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.Collection;
 import java.util.List;
@@ -100,8 +103,18 @@ public class PatientServiceImpl implements PatientService {
             }
         }
 
-        if (request.getPassword() != null) {
-            patientToUpdate.setPassword(passwordEncoder.encode(request.getPassword()));
+        if(StringUtils.hasText(request.getCurrentPassword()) != (StringUtils.hasText(request.getNewPassword()))){
+            throw new InvalidPasswordChangeRequestException(
+                    "Both current password and new password must be provided"
+            );
+        }
+        if (StringUtils.hasText(request.getCurrentPassword())) {
+            if(!passwordEncoder.matches(request.getCurrentPassword(),patientToUpdate.getPassword())){
+                throw new InvalidCredentialsException(
+                        "Current password is incorrect"
+                );
+            }
+            patientToUpdate.setPassword(passwordEncoder.encode(request.getNewPassword()));
         }
 
         patientMapper.updatePatientFromRequest(request, patientToUpdate);

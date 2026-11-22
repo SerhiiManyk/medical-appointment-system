@@ -19,6 +19,8 @@ public class PatientMapper {
                 .lastName(patient.getLastName())
                 .gender(patient.getGender())
                 .dateOfBirth(patient.getDateOfBirth())
+                .email(patient.getEmail())
+                .phoneNumber(patient.getPhoneNumber())
                 .build();
     }
 

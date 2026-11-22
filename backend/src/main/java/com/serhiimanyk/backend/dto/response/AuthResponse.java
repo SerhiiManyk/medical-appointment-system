@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import com.serhiimanyk.backend.enums.Gender;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -21,4 +23,10 @@ public class AuthResponse {
     private String email;
 
     private Role role;
+
+    private String phoneNumber;
+
+    private Gender gender;
+
+    private LocalDate dateOfBirth;
 }

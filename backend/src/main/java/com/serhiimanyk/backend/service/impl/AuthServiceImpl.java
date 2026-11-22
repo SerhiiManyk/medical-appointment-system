@@ -70,7 +70,10 @@ public class AuthServiceImpl {
                     doc.getFirstName(),
                     doc.getLastName(),
                     doc.getEmail(),
-                    doc.getRole()
+                    doc.getRole(),
+                    doc.getPhoneNumber(),
+                    null,
+                    null
             );
         } else {
            Optional <Patient> patient = patientRepository.findByEmail(email);
@@ -82,7 +85,10 @@ public class AuthServiceImpl {
                         pat.getFirstName(),
                         pat.getLastName(),
                         pat.getEmail(),
-                        pat.getRole()
+                        pat.getRole(),
+                        pat.getPhoneNumber(),
+                        pat.getGender(),
+                        pat.getDateOfBirth()
                 );
             } else {
                 throw new UsernameNotFoundException("User not found with email: " + email);
