@@ -214,6 +214,8 @@ function App() {
             language={language}
             translations={translations}
             onBack={onBack}
+            user={user}
+            setUser={setUser}
           />
         ) : (
           <>

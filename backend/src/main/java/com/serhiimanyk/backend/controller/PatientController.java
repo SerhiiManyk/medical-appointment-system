@@ -60,6 +60,8 @@ public class PatientController {
     @PutMapping("/{id}")
     public ResponseEntity<PatientResponse> updatePatient(@Valid @RequestBody PatientUpdateRequest patientUpdateRequest, @PathVariable Long id) {
 
+        System.out.println("UPDATE PATIENT CONTROLLER REACHED");
+
         Patient patient = patientService.updatePatient(patientUpdateRequest, id);
 
         PatientResponse response = patientMapper.toPatientResponse(patient);
