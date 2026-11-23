@@ -48,6 +48,11 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
       dateOfBirth,
     };
 
+    if (oldPassword !== "") {
+      updatePatientData.currentPassword = oldPassword;
+      updatePatientData.newPassword = newPassword;
+    }
+
     const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
       credentials: "include",
     });
@@ -82,13 +87,18 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
       },
     );
     if (!response.ok) {
+      const errorData = await response.json();
       console.error("Update failed");
-      setError("Update failed. Please try again.");
+      setError(errorData.message);
+      console.log(response.status);
+      console.log(errorData);
       return;
     }
     const responseData = await response.json();
-    console.log(responseData);
     setUser(responseData);
+    setOldPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
     setSuccess("You updated your data successfully");
   }
 
