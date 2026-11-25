@@ -6,6 +6,24 @@
   align-items: center;
   padding: 20px 40px 20px;
   background-image: url("/images/reg_fon_back.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.edit-profile-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 40px 20px;
+  background-image: url("/images/edite_back_fon.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .register-card {
@@ -13,6 +31,18 @@
   max-width: 450px;
   padding: 35px;
   background-image: url("/images/registration_fon1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.register-edite-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  background-image: url("/images/edite_fon.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -124,4 +154,56 @@
   text-decoration-color: rgb(255, 255, 255);
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
+}
+
+.error-message {
+  color: #b00020;
+  background-color: #ffe5e5;
+  border: 1px solid #b00020;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.success-message {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #155724;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.error-message,
+.success-message {
+  margin: 10px 0 20px;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 60%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  width: auto;
+  height: auto;
+}
+
+.register-form .password-toggle {
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: transparent;
 }

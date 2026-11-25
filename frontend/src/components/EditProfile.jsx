@@ -12,6 +12,9 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -37,6 +40,23 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
         setError("Password must be between 6 and 100 characters.");
         return;
       }
+    }
+
+    const hasProfileChanges =
+      firstName !== user.firstName ||
+      lastName !== user.lastName ||
+      email !== user.email ||
+      phone !== user.phoneNumber ||
+      gender !== user.gender ||
+      dateOfBirth !== user.dateOfBirth;
+
+    const hasPasswordChanges =
+      oldPassword !== "" || newPassword !== "" || confirmPassword !== "";
+
+    if (!hasProfileChanges && !hasPasswordChanges) {
+      setError("");
+      setSuccess("No changes detected.");
+      return;
     }
 
     const updatePatientData = {
@@ -90,12 +110,14 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
       const errorData = await response.json();
       console.error("Update failed");
       setError(errorData.message);
-      console.log(response.status);
-      console.log(errorData);
       return;
     }
     const responseData = await response.json();
-    setUser(responseData);
+    console.log("Updated user:", responseData);
+    setUser((currentUser) => ({
+      ...currentUser,
+      ...responseData,
+    }));
     setOldPassword("");
     setNewPassword("");
     setConfirmPassword("");
@@ -103,117 +125,159 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
   }
 
   return (
-    <div>
-      <h1>{translations[language].editProfile}</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="First name"
-          value={firstName}
-          onChange={(event) => {
-            setFirstName(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <input
-          type="text"
-          placeholder="Last name"
-          value={lastName}
-          onChange={(event) => {
-            setLastName(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <input
-          type="tel"
-          placeholder="Your phone number"
-          value={phone}
-          onChange={(event) => {
-            setPhone(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <select
-          value={gender}
-          onChange={(event) => {
-            setGender(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        >
-          <option value="">Change your gender</option>
-          <option value="MALE">Male</option>
-          <option value="FEMALE">Female</option>
-        </select>
-        <input
-          type="date"
-          placeholder="Date of Birth"
-          value={dateOfBirth}
-          onChange={(event) => {
-            setDateOfBirth(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <input
-          type="password"
-          id="oldPassword"
-          name="oldPassword"
-          placeholder="Your old password"
-          value={oldPassword}
-          onChange={(event) => {
-            setOldPassword(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <input
-          type="password"
-          id="newPassword"
-          name="newPassword"
-          placeholder="Create new password"
-          value={newPassword}
-          onChange={(event) => {
-            setNewPassword(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
-        <input
-          type="password"
-          id="confirmPassword"
-          name="confirmPassword"
-          placeholder="Confirm your new password"
-          value={confirmPassword}
-          onChange={(event) => {
-            setConfirmPassword(event.target.value);
-            setError("");
-            setSuccess("");
-          }}
-        />
+    <div className="edit-profile-container">
+      <div className="register-description">
+        <h2>{translations[language].profileUpdateTitle}</h2>
+        <p>{translations[language].profileUpdateDescription}</p>
+      </div>
 
-        {error && <p className="error">{error}</p>}
-        {success && <p className="success">{success}</p>}
+      <div className="register-edite-card">
+        <div className="register-title">
+          <h1>{translations[language].editProfile}</h1>
+        </div>
 
-        <button type="submit">Save changes</button>
-      </form>
+        {error && <p className="error-message">{error}</p>}
+        {success && <p className="success-message">{success}</p>}
 
-      <button onClick={onBack}>Back</button>
+        <form className="register-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="First name"
+            value={firstName}
+            onChange={(event) => {
+              setFirstName(event.target.value);
+              setError("");
+              setSuccess("");
+            }}
+          />
+          <input
+            type="text"
+            placeholder="Last name"
+            value={lastName}
+            onChange={(event) => {
+              setLastName(event.target.value);
+              setError("");
+              setSuccess("");
+            }}
+          />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setError("");
+              setSuccess("");
+            }}
+          />
+          <input
+            type="tel"
+            placeholder="Your phone number"
+            value={phone}
+            onChange={(event) => {
+              setPhone(event.target.value);
+              setError("");
+              setSuccess("");
+            }}
+          />
+          <select
+            value={gender}
+            onChange={(event) => {
+              setGender(event.target.value);
+              setError("");
+              setSuccess("");
+            }}
+          >
+            <option value="">Change your gender</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+          </select>
+          <input
+            type="date"
+            placeholder="Date of Birth"
+            value={dateOfBirth}
+            onChange={(event) => {
+              setDateOfBirth(event.target.value);
+              setError("");
+              setSuccess("");
+            }}
+          />
+          <div className="password-wrapper">
+            <input
+              type={showOldPassword ? "text" : "password"}
+              id="oldPassword"
+              name="oldPassword"
+              placeholder="Your old password"
+              value={oldPassword}
+              onChange={(event) => {
+                setOldPassword(event.target.value);
+                setError("");
+                setSuccess("");
+              }}
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowOldPassword(!showOldPassword)}
+            >
+              {showOldPassword ? "🙈" : "👁"}
+            </button>
+          </div>
+          <div className="password-wrapper">
+            <input
+              type={showNewPassword ? "text" : "password"}
+              id="newPassword"
+              name="newPassword"
+              placeholder="Create new password"
+              value={newPassword}
+              onChange={(event) => {
+                setNewPassword(event.target.value);
+                setError("");
+                setSuccess("");
+              }}
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowOldPassword(!showOldPassword)}
+            >
+              {showOldPassword ? "🙈" : "👁"}
+            </button>
+          </div>
+          <div className="password-wrapper">
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm your new password"
+              value={confirmPassword}
+              onChange={(event) => {
+                setConfirmPassword(event.target.value);
+                setError("");
+                setSuccess("");
+              }}
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowOldPassword(!showOldPassword)}
+            >
+              {showOldPassword ? "🙈" : "👁"}
+            </button>
+          </div>
+
+          <button type="submit">Save changes</button>
+
+          <button type="button" onClick={onBack}>
+            Back
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

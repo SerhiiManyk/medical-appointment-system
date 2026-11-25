@@ -56,6 +56,9 @@ function App() {
       registrationDescription:
         "Create your patient account in a few simple steps. Fill in your personal details and contact information, then choose a secure password. After registration, you will be able to book medical appointments.",
       welcome: "Welcome to our Medical Appointment System",
+      profileUpdateTitle: "Keep your profile up to date",
+      profileUpdateDescription:
+        "Update your personal information and manage your account details. You can also change your password here.",
     },
     pl: {
       title: "System Rezerwacji Wizyt Lekarskich",
@@ -74,6 +77,9 @@ function App() {
       registrationDescription:
         "Utwórz konto pacjenta w kilku prostych krokach. Podaj swoje dane osobowe i kontaktowe, a następnie wybierz bezpieczne hasło. Po rejestracji będziesz mógł rezerwować wizyty lekarskie.",
       welcome: "Witamy w naszym systemie rezerwacji wizyt lekarskich",
+      profileUpdateTitle: "Aktualizuj swój profil",
+      profileUpdateDescription:
+        "Zaktualizuj swoje dane osobowe i zarządzaj informacjami o koncie. Możesz tutaj również zmienić hasło.",
     },
     uk: {
       title: "Система запису до лікаря",
@@ -92,6 +98,9 @@ function App() {
       registrationDescription:
         "Створіть обліковий запис пацієнта за кілька простих кроків. Заповніть особисті та контактні дані, а потім придумайте надійний пароль. Після реєстрації ви зможете записуватися на прийом до лікаря.",
       welcome: "Ласкаво просимо до системи медичних записів",
+      profileUpdateTitle: "Підтримуйте профіль актуальним",
+      profileUpdateDescription:
+        "Оновлюйте особисті дані та керуйте інформацією свого облікового запису. Тут також можна змінити пароль.",
     },
   };
 
@@ -133,6 +142,7 @@ function App() {
       setUser(null);
       setShowLogin(false);
       setShowRegister(false);
+      setShowEditProfile(false);
     } catch (error) {
       console.error("Logout error:", error);
     }
