@@ -4,6 +4,7 @@ import SpecializationSection from "./components/SpecializationSection";
 import Login from "./components/Login";
 import Register from "./components/Register";
 import EditProfile from "./components/EditProfile";
+import Doctors from "./components/Doctors";
 
 function App() {
   const [language, setLanguage] = useState("en");
@@ -11,6 +12,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [showRegister, setShowRegister] = useState(false);
   const [showEditProfile, setShowEditProfile] = useState(false);
+  const [showDoctors, setShowDoctors] = useState(false);
 
   useEffect(() => {
     async function checkSession() {
@@ -189,7 +191,16 @@ function App() {
               user.role === "PATIENT" &&
               translations[language].editProfile}
           </button>
-          <a href="#doctors">{translations[language].doctors}</a>
+          <button
+            onClick={() => {
+              setShowDoctors(true);
+              setShowRegister(false);
+              setShowLogin(false);
+              setShowEditProfile(false);
+            }}
+          >
+            {translations[language].doctors}
+          </button>
           <a href="#appointments">{translations[language].appointments}</a>
           <button
             onClick={() => {
@@ -227,6 +238,8 @@ function App() {
             user={user}
             setUser={setUser}
           />
+        ) : showDoctors ? (
+          <Doctors />
         ) : (
           <>
             <section className="hero">
