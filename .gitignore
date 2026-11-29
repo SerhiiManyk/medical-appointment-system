@@ -29,3 +29,6 @@ frontend/dist/
 
 # VS Code local settings
 .vscode/
+
+# IntelliJ IDEA
+.idea/
