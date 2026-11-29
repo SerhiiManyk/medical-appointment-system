@@ -13,6 +13,7 @@ const specializationImages = {
 
 function Doctors() {
   const [doctorList, setDoctorList] = useState([]);
+  const [selectedDoctor, setSelectedDoctor] = useState(null);
 
   useEffect(() => {
     fetch("http://localhost:8080/api/doctors")
@@ -49,10 +50,29 @@ function Doctors() {
               />
               <p>{doctor.specialization}</p>
               <h3>{doctor.firstName + " " + doctor.lastName}</h3>
+              <div className="doctor-actions">
+                <button onClick={() => setSelectedDoctor(doctor)}>
+                  Information
+                </button>
+                <button>Book an appointment</button>
+              </div>
             </div>
           </article>
         ))}
       </div>
+      {selectedDoctor && (
+        <div className="doctor-modal">
+          <div className="doctor-modal-content">
+            <h2>
+              {selectedDoctor.firstName} {selectedDoctor.lastName}
+            </h2>
+
+            <p>Specialization: {selectedDoctor.specialization}</p>
+
+            <button onClick={() => setSelectedDoctor(null)}>Close</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
