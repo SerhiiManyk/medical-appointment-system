@@ -45,4 +45,6 @@ public interface TimeSlotRepository extends JpaRepository<TimeSlot, Long> {
             LocalTime startTime,
             LocalTime endTime
     );
+
+    void deleteByDateBeforeAndStatus(LocalDate date, TimeSlotStatus status);
 }
