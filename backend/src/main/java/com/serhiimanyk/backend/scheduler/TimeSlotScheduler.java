@@ -15,11 +15,17 @@ public class TimeSlotScheduler {
 
     @EventListener
     public void startAutomaticTimeSlotGeneration(ApplicationReadyEvent event){
+
+        timeSlotGenerationService.deleteExpiredFreeTimeSlots();
+
         timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
     }
 
     @Scheduled(cron = "0 5 0 * * *", zone = "Europe/Warsaw")
     public void generateDailyTimeSlots(){
+
+        timeSlotGenerationService.deleteExpiredFreeTimeSlots();
+
         timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
     }
 }

@@ -3,6 +3,7 @@ package com.serhiimanyk.backend.service.impl;
 import com.serhiimanyk.backend.entity.Doctor;
 import com.serhiimanyk.backend.entity.TimeSlot;
 import com.serhiimanyk.backend.enums.TimeSlotStatus;
+import com.serhiimanyk.backend.repository.AppointmentRepository;
 import com.serhiimanyk.backend.repository.DoctorRepository;
 import com.serhiimanyk.backend.repository.TimeSlotRepository;
 import com.serhiimanyk.backend.service.TimeSlotGenerationService;
@@ -24,6 +25,8 @@ public class TimeSlotGenerationServiceImpl implements TimeSlotGenerationService 
     private final TimeSlotRepository timeSlotRepository;
 
     private final DoctorRepository doctorRepository;
+
+    private final AppointmentRepository appointmentRepository;
 
     @Override
     public void generateWeeklyTimeSlotsForAllDoctors() {
@@ -74,5 +77,25 @@ public class TimeSlotGenerationServiceImpl implements TimeSlotGenerationService 
                 timeSlotRepository.saveAll(timeSlots);
             }
         }
+    }
+
+    @Override
+    public void deleteExpiredFreeTimeSlots() {
+        LocalDate currentDate = LocalDate.now();
+
+        timeSlotRepository.deleteExpiredFreeTimeSlotsWithoutAppointments(
+                currentDate,
+                TimeSlotStatus.FREE
+        );
+    }
+
+    @Override
+    public void deleteExpiredAppointmentsAndTimeSlots() {
+
+        LocalDate deleteDate = LocalDate.now().minusYears(1);
+
+        appointmentRepository.deleteByTimeSlot_DateBefore(deleteDate);
+
+        timeSlotRepository.deleteExpiredTimeSlotsWithoutAppointments(deleteDate);
     }
 }

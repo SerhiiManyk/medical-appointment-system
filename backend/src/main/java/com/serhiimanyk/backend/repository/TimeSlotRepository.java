@@ -5,6 +5,7 @@ import com.serhiimanyk.backend.enums.TimeSlotStatus;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -46,5 +47,31 @@ public interface TimeSlotRepository extends JpaRepository<TimeSlot, Long> {
             LocalTime endTime
     );
 
-    void deleteByDateBeforeAndStatus(LocalDate date, TimeSlotStatus status);
+    @Modifying
+    @Query("""
+        DELETE FROM TimeSlot ts
+        WHERE ts.date < :date
+          AND NOT EXISTS (
+              SELECT a.id
+              FROM Appointment a
+              WHERE a.timeSlot = ts
+          )
+        """)
+    void deleteExpiredTimeSlotsWithoutAppointments(@Param("date") LocalDate date);
+
+    @Modifying
+    @Query("""
+        DELETE FROM TimeSlot ts
+        WHERE ts.date < :date
+          AND ts.status = :status
+          AND NOT EXISTS (
+              SELECT a.id
+              FROM Appointment a
+              WHERE a.timeSlot = ts
+          )
+        """)
+    void deleteExpiredFreeTimeSlotsWithoutAppointments(
+            @Param("date") LocalDate date,
+            @Param("status") TimeSlotStatus status
+    );
 }
