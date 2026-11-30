@@ -15,6 +15,7 @@ public class TimeSlotScheduler {
 
     @EventListener
     public void startAutomaticTimeSlotGeneration(ApplicationReadyEvent event){
+        timeSlotGenerationService.deleteExpiredAppointmentsAndTimeSlots();
 
         timeSlotGenerationService.deleteExpiredFreeTimeSlots();
 
@@ -23,6 +24,7 @@ public class TimeSlotScheduler {
 
     @Scheduled(cron = "0 5 0 * * *", zone = "Europe/Warsaw")
     public void generateDailyTimeSlots(){
+        timeSlotGenerationService.deleteExpiredAppointmentsAndTimeSlots();
 
         timeSlotGenerationService.deleteExpiredFreeTimeSlots();
 
