@@ -1,6 +1,7 @@
 package com.serhiimanyk.backend.service;
 
 import com.serhiimanyk.backend.entity.Doctor;
+import com.serhiimanyk.backend.entity.TimeSlot;
 import com.serhiimanyk.backend.repository.AppointmentRepository;
 import com.serhiimanyk.backend.repository.DoctorRepository;
 import com.serhiimanyk.backend.repository.TimeSlotRepository;
@@ -8,13 +9,17 @@ import com.serhiimanyk.backend.service.impl.TimeSlotGenerationServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class TimeSlotGenerationServiceImplTest {
@@ -44,13 +49,38 @@ public class TimeSlotGenerationServiceImplTest {
         doctor2.setId(2L);
         doctor2.setEmail("doctor2@test.mail");
 
-         doctorList = List.of(doctor1, doctor2);
+        doctorList = List.of(doctor1, doctor2);
 
         when(doctorRepository.findAll()).thenReturn(doctorList);
     }
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerate70TimeSlotsForEachDoctor() {
+
+        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+
+        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
+
+        List<List> capturedLists = captor.getAllValues();
+
+        List<TimeSlot> timeSlotList = new ArrayList<>();
+
+        for (List<TimeSlot> capturedList : capturedLists) {
+            timeSlotList.addAll(capturedList);
+        }
+
+        List<TimeSlot> doctor1TimeSlots = timeSlotList.stream()
+                .filter(timeSlot -> timeSlot.getDoctor().getId().equals(1L))
+                .toList();
+
+        List<TimeSlot> doctor2TimeSlots = timeSlotList.stream()
+                .filter(timeSlot -> timeSlot.getDoctor().getId().equals(2L))
+                .toList();
+
+        assertEquals(70, doctor1TimeSlots.size());
+        assertEquals(70, doctor2TimeSlots.size());
     }
 
     @Test

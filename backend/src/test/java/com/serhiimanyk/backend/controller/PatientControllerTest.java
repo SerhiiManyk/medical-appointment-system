@@ -66,7 +66,9 @@ public class PatientControllerTest {
                 patient.getFirstName(),
                 patient.getLastName(),
                 patient.getGender(),
-                patient.getDateOfBirth()
+                patient.getDateOfBirth(),
+                patient.getPhoneNumber(),
+                patient.getEmail()
         );
 
         when(patientMapper.toPatient(any(PatientCreateRequest.class))).thenReturn(patient);
@@ -117,14 +119,18 @@ public class PatientControllerTest {
                         patient.getFirstName(),
                         patient.getLastName(),
                         patient.getGender(),
-                        patient.getDateOfBirth()),
+                        patient.getDateOfBirth(),
+                        patient.getPhoneNumber(),
+                        patient.getEmail()),
 
                 new PatientResponse(
                         patient1.getId(),
                         patient1.getFirstName(),
                         patient1.getLastName(),
                         patient1.getGender(),
-                        patient1.getDateOfBirth()
+                        patient1.getDateOfBirth(),
+                        patient.getPhoneNumber(),
+                        patient.getEmail()
                 )
         );
 
@@ -175,7 +181,9 @@ public class PatientControllerTest {
                 patient.getFirstName(),
                 patient.getLastName(),
                 patient.getGender(),
-                patient.getDateOfBirth()
+                patient.getDateOfBirth(),
+                patient.getPhoneNumber(),
+                patient.getEmail()
         );
 
         when(patientService.getPatientById(patient.getId())).thenReturn(patient);
@@ -227,7 +235,9 @@ public class PatientControllerTest {
                 patientForUpdate.getFirstName(),
                 patientForUpdate.getLastName(),
                 patientForUpdate.getGender(),
-                patientForUpdate.getDateOfBirth()
+                patientForUpdate.getDateOfBirth(),
+                patient.getPhoneNumber(),
+                patient.getEmail()
         );
 
         when(patientService.updatePatient(any(PatientUpdateRequest.class), eq(patient.getId()))).thenReturn(patientForUpdate);

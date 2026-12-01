@@ -263,15 +263,17 @@ public class PatientServiceImplTest {
     }
 
     @Test
-    public void updatePatient_shouldEncodePasswordWhenPasswordIsProvided(){
+    public void updatePatient_shouldEncodeNewPasswordWhenCurrentPasswordIsCorrect(){
 
         PatientUpdateRequest updatePatient = new PatientUpdateRequest();
-        updatePatient.setPassword("newPassword");
+        updatePatient.setCurrentPassword("newPassword");
+        updatePatient.setNewPassword("newPassword1");
 
         when(patientRepository.findByEmail(patient.getEmail())).thenReturn(Optional.of(patient));
         when(patientRepository.findById(patient.getId())).thenReturn(Optional.of(patient));
-        when(passwordEncoder.encode(updatePatient.getPassword())).thenReturn("newPassword_encoded");
+        when(passwordEncoder.encode(updatePatient.getNewPassword())).thenReturn("newPassword_encoded");
         when(patientRepository.save(patient)).thenReturn(patient);
+        when(passwordEncoder.matches(updatePatient.getCurrentPassword(), patient.getPassword())).thenReturn(true);
 
         Patient result = patientService.updatePatient(updatePatient, patient.getId());
 
@@ -282,7 +284,7 @@ public class PatientServiceImplTest {
         verify(patientRepository, never()).existsByEmailAndIdNot(patient.getEmail(), patient.getId());
         verify(patientMapper, times(1)).updatePatientFromRequest(updatePatient, patient);
         verify(patientRepository, times(1)).save(patient);
-        verify(passwordEncoder, times(1)).encode(updatePatient.getPassword());
+        verify(passwordEncoder, times(1)).encode(updatePatient.getNewPassword());
     }
 
     @Test

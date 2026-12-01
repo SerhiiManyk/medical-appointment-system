@@ -105,7 +105,6 @@ public class PatientMapperTest {
         patientUpdateRequest.setFirstName("John");
         patientUpdateRequest.setLastName("Doe");
         patientUpdateRequest.setEmail("patientChange@test.email");
-        patientUpdateRequest.setPassword("12345");
         patientUpdateRequest.setPhoneNumber("0987654321");
         patientUpdateRequest.setDateOfBirth(LocalDate.of(1980, 1, 1));
         patientUpdateRequest.setGender(Gender.MALE);
@@ -115,7 +114,6 @@ public class PatientMapperTest {
         assertEquals(patient.getFirstName(), patientUpdateRequest.getFirstName());
         assertEquals(patient.getLastName(), patientUpdateRequest.getLastName());
         assertEquals(patient.getEmail(), patientUpdateRequest.getEmail());
-        assertEquals(patient.getPassword(), patientUpdateRequest.getPassword());
         assertEquals(patient.getPhoneNumber(), patientUpdateRequest.getPhoneNumber());
         assertEquals(patient.getDateOfBirth(), patientUpdateRequest.getDateOfBirth());
         assertEquals(patient.getGender(), patientUpdateRequest.getGender());
