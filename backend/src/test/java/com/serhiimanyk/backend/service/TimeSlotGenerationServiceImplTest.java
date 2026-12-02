@@ -170,10 +170,6 @@ public class TimeSlotGenerationServiceImplTest {
     }
 
     @Test
-    public void generateWeeklyTimeSlotsForAllDoctors_shouldStartFromNextMondayWhenWeekend() {
-    }
-
-    @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldNotCreateDuplicateTimeSlots() {
     }
 
