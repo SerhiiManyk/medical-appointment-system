@@ -14,11 +14,13 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -85,14 +87,86 @@ public class TimeSlotGenerationServiceImplTest {
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerateSlotsOnlyForWorkingDays() {
+
+        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+
+        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
+
+        List<List> capturedLists = captor.getAllValues();
+
+        List<TimeSlot> timeSlotList = new ArrayList<>();
+
+        for (List<TimeSlot> capturedList : capturedLists) {
+            timeSlotList.addAll(capturedList);
+        }
+
+        boolean isWeekendDayPresent = timeSlotList.stream()
+                .anyMatch(timeSlot ->
+                        timeSlot.getDate().getDayOfWeek().equals(DayOfWeek.SATURDAY)
+                                || timeSlot.getDate().getDayOfWeek().equals(DayOfWeek.SUNDAY));
+
+        assertFalse(isWeekendDayPresent);
     }
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldSkipLunchBreak() {
+
+        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+
+        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
+
+        List<List> capturedLists = captor.getAllValues();
+
+        List<TimeSlot> timeSlotList = new ArrayList<>();
+
+        for (List<TimeSlot> capturedList : capturedLists) {
+            timeSlotList.addAll(capturedList);
+        }
+
+        boolean isInLunchBreak = timeSlotList.stream()
+                .anyMatch(timeSlot -> timeSlot.getStartTime().isBefore(LocalTime.of(13, 0))
+                        && timeSlot.getEndTime().isAfter(LocalTime.of(12, 0)));
+
+        assertFalse(isInLunchBreak);
     }
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerateSlotsStartingFromCurrentDayWhenWeekday() {
+
+        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+
+        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
+
+        List<List> capturedLists = captor.getAllValues();
+
+        List<TimeSlot> timeSlotList = new ArrayList<>();
+
+        for (List<TimeSlot> capturedList : capturedLists) {
+            timeSlotList.addAll(capturedList);
+        }
+
+        LocalDate toDay = LocalDate.now();
+
+        LocalDate expectedDate;
+
+        if (toDay.getDayOfWeek().equals(DayOfWeek.SATURDAY)) {
+            expectedDate = toDay.plusDays(2);
+        } else if (toDay.getDayOfWeek().equals(DayOfWeek.SUNDAY)) {
+            expectedDate = toDay.plusDays(1);
+        } else {
+            expectedDate = toDay;
+        }
+
+        boolean checkDayOfWeekGeneration =
+                expectedDate.equals(timeSlotList.get(0).getDate());
+
+        assertTrue(checkDayOfWeekGeneration);
     }
 
     @Test
