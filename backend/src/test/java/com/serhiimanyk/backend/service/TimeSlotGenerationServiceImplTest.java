@@ -2,6 +2,7 @@ package com.serhiimanyk.backend.service;
 
 import com.serhiimanyk.backend.entity.Doctor;
 import com.serhiimanyk.backend.entity.TimeSlot;
+import com.serhiimanyk.backend.enums.TimeSlotStatus;
 import com.serhiimanyk.backend.repository.AppointmentRepository;
 import com.serhiimanyk.backend.repository.DoctorRepository;
 import com.serhiimanyk.backend.repository.TimeSlotRepository;
@@ -19,6 +20,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -56,8 +59,15 @@ public class TimeSlotGenerationServiceImplTest {
         when(doctorRepository.findAll()).thenReturn(doctorList);
     }
 
-    @Test
-    public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerate70TimeSlotsForEachDoctor() {
+    private record TimeSlotKey(
+            Long doctorId,
+            LocalDate date,
+            LocalTime startTime,
+            LocalTime endTime
+    ) {
+    }
+
+    private List<TimeSlot> captureGeneratedTimeSlots() {
 
         timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
 
@@ -72,6 +82,13 @@ public class TimeSlotGenerationServiceImplTest {
         for (List<TimeSlot> capturedList : capturedLists) {
             timeSlotList.addAll(capturedList);
         }
+        return timeSlotList;
+    }
+
+    @Test
+    public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerate70TimeSlotsForEachDoctor() {
+
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
 
         List<TimeSlot> doctor1TimeSlots = timeSlotList.stream()
                 .filter(timeSlot -> timeSlot.getDoctor().getId().equals(1L))
@@ -88,19 +105,7 @@ public class TimeSlotGenerationServiceImplTest {
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerateSlotsOnlyForWorkingDays() {
 
-        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
-
-        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
-
-        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
-
-        List<List> capturedLists = captor.getAllValues();
-
-        List<TimeSlot> timeSlotList = new ArrayList<>();
-
-        for (List<TimeSlot> capturedList : capturedLists) {
-            timeSlotList.addAll(capturedList);
-        }
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
 
         boolean isWeekendDayPresent = timeSlotList.stream()
                 .anyMatch(timeSlot ->
@@ -113,19 +118,7 @@ public class TimeSlotGenerationServiceImplTest {
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldSkipLunchBreak() {
 
-        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
-
-        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
-
-        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
-
-        List<List> capturedLists = captor.getAllValues();
-
-        List<TimeSlot> timeSlotList = new ArrayList<>();
-
-        for (List<TimeSlot> capturedList : capturedLists) {
-            timeSlotList.addAll(capturedList);
-        }
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
 
         boolean isInLunchBreak = timeSlotList.stream()
                 .anyMatch(timeSlot -> timeSlot.getStartTime().isBefore(LocalTime.of(13, 0))
@@ -137,19 +130,7 @@ public class TimeSlotGenerationServiceImplTest {
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerateSlotsStartingFromCurrentDayWhenWeekday() {
 
-        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
-
-        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
-
-        verify(timeSlotRepository, times(10)).saveAll(captor.capture());
-
-        List<List> capturedLists = captor.getAllValues();
-
-        List<TimeSlot> timeSlotList = new ArrayList<>();
-
-        for (List<TimeSlot> capturedList : capturedLists) {
-            timeSlotList.addAll(capturedList);
-        }
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
 
         LocalDate toDay = LocalDate.now();
 
@@ -171,18 +152,68 @@ public class TimeSlotGenerationServiceImplTest {
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldNotCreateDuplicateTimeSlots() {
+
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
+
+        Set<TimeSlotKey> uniqueTimeSlots = timeSlotList.stream()
+                .map(timeSlot -> new TimeSlotKey(
+                        timeSlot.getDoctor().getId(),
+                        timeSlot.getDate(),
+                        timeSlot.getStartTime(),
+                        timeSlot.getEndTime()))
+                .collect(Collectors.toSet());
+
+        assertEquals(uniqueTimeSlots.size(), timeSlotList.size());
     }
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldGenerateMissingTimeSlotsOnly() {
+
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
+
+        for(TimeSlot timeSlot : timeSlotList) {
+            when(timeSlotRepository.existsByDoctorIdAndDateAndStartTimeAndEndTime(
+                    timeSlot.getDoctor().getId(),
+                    timeSlot.getDate(),
+                    timeSlot.getStartTime(),
+                    timeSlot.getEndTime()))
+                    .thenReturn(true);
+        }
+
+        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+
+        verify(timeSlotRepository, times(20)).saveAll(captor.capture());
+
+        List<List> capturedLists = captor.getAllValues().subList(10, 20);
+
+
+        boolean areAllListsEmpty = capturedLists.stream()
+                .allMatch(List::isEmpty);
+
+        assertTrue(areAllListsEmpty);
     }
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldSaveSlotsWithFreeStatus() {
+
+        List<TimeSlot> timeSlotList = captureGeneratedTimeSlots();
+
+        boolean isAnyNotFreeTimeSlot = timeSlotList.stream()
+                .anyMatch(timeSlot -> !timeSlot.getStatus().equals(TimeSlotStatus.FREE));
+
+        assertFalse(isAnyNotFreeTimeSlot);
     }
 
     @Test
     public void generateWeeklyTimeSlotsForAllDoctors_shouldNotGenerateSlotsWhenNoDoctorsExist() {
+
+        when(doctorRepository.findAll()).thenReturn(List.of());
+
+        timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        verify(timeSlotRepository, never()).saveAll(anyList());
     }
 
     @Test
