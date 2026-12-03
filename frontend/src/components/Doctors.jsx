@@ -11,7 +11,7 @@ const specializationImages = {
   NEUROLOGIST: "/images/neurologist_ikon.jpg",
 };
 
-function Doctors() {
+function Doctors({ selectedSpecialization }) {
   const [doctorList, setDoctorList] = useState([]);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
 

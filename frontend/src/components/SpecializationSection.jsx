@@ -1,30 +1,38 @@
-import { useState, useEffect } from "react";
-
 const specializationList = [
-  { name: "Family Doctor", image: "/images/familydoctor-iconjpg.jpg" },
-  { name: "Cardiologist", image: "/images/cardiologist-ikon.jpg" },
-  { name: "Dentist", image: "/images/dentist-icon.jpg" },
-  { name: "Surgeon", image: "/images/surgery_ikon.jpg" },
-  { name: "Dermatologist", image: "/images/dermatolog-icon.jpg" },
-  { name: "Pediatrician", image: "/images/pediatrican_ikon.jpg" },
-  { name: "Neurologist", image: "/images/neurologist_ikon.jpg" },
+  {
+    name: "Family Doctor",
+    value: "FAMILY_DOCTOR",
+    image: "/images/familydoctor-iconjpg.jpg",
+  },
+  {
+    name: "Cardiologist",
+    value: "CARDIOLOGIST",
+    image: "/images/cardiologist-ikon.jpg",
+  },
+  { name: "Dentist", value: "DENTIST", image: "/images/dentist-icon.jpg" },
+  { name: "Surgeon", value: "SURGEON", image: "/images/surgery_ikon.jpg" },
+  {
+    name: "Dermatologist",
+    value: "DERMATOLOGIST",
+    image: "/images/dermatolog-icon.jpg",
+  },
+  {
+    name: "Pediatrician",
+    value: "PEDIATRICIAN",
+    image: "/images/pediatrican_ikon.jpg",
+  },
+  {
+    name: "Neurologist",
+    value: "NEUROLOGIST",
+    image: "/images/neurologist_ikon.jpg",
+  },
 ];
 
-function SpecializationSection({ language, translations }) {
-  const [doctorList, setDoctorList] = useState([]);
-  const [selectedSpecialization, setSelectedSpecialization] = useState(null);
-
-  useEffect(() => {
-    fetch("http://localhost:8080/api/doctors")
-      .then((response) => response.json())
-      .then((doctors) => {
-        setDoctorList(doctors);
-      })
-      .catch((error) => {
-        console.error("Error fetching doctors:", error);
-      });
-  }, []);
-
+function SpecializationSection({
+  language,
+  translations,
+  onSpecializationSelect,
+}) {
   return (
     <section>
       <h1 className="specializations-title">
@@ -33,7 +41,10 @@ function SpecializationSection({ language, translations }) {
 
       <div className="specializations-grid">
         {specializationList.map((specialization) => (
-          <article key={specialization.name}>
+          <article
+            key={specialization.name}
+            onClick={() => onSpecializationSelect(specialization.value)}
+          >
             <img src={specialization.image} alt={specialization.name} />
             <h4>{specialization.name}</h4>
           </article>

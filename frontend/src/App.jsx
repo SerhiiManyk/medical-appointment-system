@@ -13,6 +13,7 @@ function App() {
   const [showRegister, setShowRegister] = useState(false);
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showDoctors, setShowDoctors] = useState(false);
+  const [selectedSpecialization, setSelectedSpecialization] = useState(null);
 
   useEffect(() => {
     async function checkSession() {
@@ -145,6 +146,7 @@ function App() {
       setShowLogin(false);
       setShowRegister(false);
       setShowEditProfile(false);
+      setShowDoctors(false);
     } catch (error) {
       console.error("Logout error:", error);
     }
@@ -152,6 +154,18 @@ function App() {
 
   function onBack() {
     setShowEditProfile(false);
+  }
+
+  function backToHomePage() {
+    setShowLogin(false);
+    setShowRegister(false);
+    setShowEditProfile(false);
+    setShowDoctors(false);
+  }
+
+  function handleSpecializationSelect(specialization) {
+    setSelectedSpecialization(onSpecializationSelect);
+    setShowDoctors(true);
   }
 
   return (
@@ -172,6 +186,10 @@ function App() {
         )}
 
         <nav>
+          <button onClick={backToHomePage}>
+            {translations[language].home}
+          </button>
+
           <button
             onClick={() => {
               if (!user) {
@@ -239,7 +257,7 @@ function App() {
             setUser={setUser}
           />
         ) : showDoctors ? (
-          <Doctors />
+          <Doctors selectedSpecialization={selectedSpecialization} />
         ) : (
           <>
             <section className="hero">
@@ -251,6 +269,7 @@ function App() {
             <SpecializationSection
               language={language}
               translations={translations}
+              onSpecializationSelect={handleSpecializationSelect}
             />
           </>
         )}

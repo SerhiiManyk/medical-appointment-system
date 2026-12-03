@@ -1,3 +1,7 @@
+.doctors-title {
+  color: black;
+}
+
 .doctor-card {
   display: flex;
   align-items: center;
