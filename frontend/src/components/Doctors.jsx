@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./Doctors.css";
+import AppointmentBookingModal from "./AppointmentBookingModal";
 
 const specializationImages = {
   FAMILY_DOCTOR: "/images/familydoctor-iconjpg.jpg",
@@ -14,6 +15,7 @@ const specializationImages = {
 function Doctors({ selectedSpecialization }) {
   const [doctorList, setDoctorList] = useState([]);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
+  const [bookingDoctor, setBookingDoctor] = useState(null);
 
   useEffect(() => {
     fetch("http://localhost:8080/api/doctors")
@@ -61,7 +63,9 @@ function Doctors({ selectedSpecialization }) {
                 <button onClick={() => setSelectedDoctor(doctor)}>
                   Information
                 </button>
-                <button>Book an appointment</button>
+                <button onClick={() => setBookingDoctor(doctor)}>
+                  Book an appointment
+                </button>
               </div>
             </div>
           </article>
