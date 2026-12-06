@@ -5,6 +5,7 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import EditProfile from "./components/EditProfile";
 import Doctors from "./components/Doctors";
+import { translations } from "./translations";
 
 function App() {
   const [language, setLanguage] = useState("en");
@@ -14,6 +15,7 @@ function App() {
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showDoctors, setShowDoctors] = useState(false);
   const [selectedSpecialization, setSelectedSpecialization] = useState(null);
+  const [showBookingInfo, setShowBookingInfo] = useState(false);
 
   useEffect(() => {
     async function checkSession() {
@@ -40,72 +42,6 @@ function App() {
     }
     checkSession();
   }, []);
-
-  const translations = {
-    en: {
-      title: "Medical Appointment System",
-      home: "Home",
-      doctors: "Doctors",
-      appointments: "Appointments",
-      login: "Login",
-      welcome: "Welcome to our medical platform",
-      description: "Book your appointment with a doctor quickly and easily.",
-      bookAppointment: "Book an appointment",
-      doctorsTitle: "Our Doctors",
-      specializationsTitle: "Our Specializations",
-      logout: "Logout",
-      register: "Register",
-      editProfile: "Edit Profile",
-      registrationDescription:
-        "Create your patient account in a few simple steps. Fill in your personal details and contact information, then choose a secure password. After registration, you will be able to book medical appointments.",
-      welcome: "Welcome to our Medical Appointment System",
-      profileUpdateTitle: "Keep your profile up to date",
-      profileUpdateDescription:
-        "Update your personal information and manage your account details. You can also change your password here.",
-    },
-    pl: {
-      title: "System Rezerwacji Wizyt Lekarskich",
-      home: "Strona główna",
-      doctors: "Lekarze",
-      appointments: "Wizyty",
-      login: "Zaloguj się",
-      welcome: "Witamy na naszej platformie medycznej",
-      description: "Umów wizytę u lekarza szybko i łatwo.",
-      bookAppointment: "Umów wizytę",
-      doctorsTitle: "Nasi lekarze",
-      specializationsTitle: "Nasze specjalizacje",
-      logout: "Wyloguj",
-      register: "Zarejestruj się",
-      editProfile: "Edytuj profil",
-      registrationDescription:
-        "Utwórz konto pacjenta w kilku prostych krokach. Podaj swoje dane osobowe i kontaktowe, a następnie wybierz bezpieczne hasło. Po rejestracji będziesz mógł rezerwować wizyty lekarskie.",
-      welcome: "Witamy w naszym systemie rezerwacji wizyt lekarskich",
-      profileUpdateTitle: "Aktualizuj swój profil",
-      profileUpdateDescription:
-        "Zaktualizuj swoje dane osobowe i zarządzaj informacjami o koncie. Możesz tutaj również zmienić hasło.",
-    },
-    uk: {
-      title: "Система запису до лікаря",
-      home: "Головна",
-      doctors: "Лікарі",
-      appointments: "Записи",
-      login: "Увійти",
-      welcome: "Ласкаво просимо до нашої медичної платформи",
-      description: "Запишіться на прийом до лікаря швидко та легко.",
-      bookAppointment: "Записатися на прийом",
-      doctorsTitle: "Наші лікарі",
-      specializationsTitle: "Наші спеціалізації",
-      logout: "Вийти",
-      register: "Реєстрація",
-      editProfile: "Редагувати профіль",
-      registrationDescription:
-        "Створіть обліковий запис пацієнта за кілька простих кроків. Заповніть особисті та контактні дані, а потім придумайте надійний пароль. Після реєстрації ви зможете записуватися на прийом до лікаря.",
-      welcome: "Ласкаво просимо до системи медичних записів",
-      profileUpdateTitle: "Підтримуйте профіль актуальним",
-      profileUpdateDescription:
-        "Оновлюйте особисті дані та керуйте інформацією свого облікового запису. Тут також можна змінити пароль.",
-    },
-  };
 
   function handleLoginSuccess(authResponse) {
     setUser(authResponse);
@@ -264,8 +200,27 @@ function App() {
             <section className="hero">
               <h2>{translations[language].welcome}</h2>
               <p>{translations[language].description}</p>
-              <button>{translations[language].bookAppointment}</button>
+              <button onClick={() => setShowBookingInfo(true)}>
+                {translations[language].howToBookAppointment}
+              </button>
             </section>
+
+            {showBookingInfo && (
+              <div className="booking-modal">
+                <div className="booking-modal-content">
+                  <h2>{translations[language].howToBookAppointment}</h2>
+                  <ol>
+                    <li>{translations[language].bookingStep1}</li>
+                    <li>{translations[language].bookingStep2}</li>
+                    <li>{translations[language].bookingStep3}</li>
+                    <li>{translations[language].bookingStep4}</li>
+                  </ol>
+                  <button onClick={() => setShowBookingInfo(false)}>
+                    {translations[language].close}
+                  </button>
+                </div>
+              </div>
+            )}
 
             <SpecializationSection
               language={language}

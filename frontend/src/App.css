@@ -193,3 +193,98 @@ nav button:hover {
 .specializations-grid article:hover img {
   transform: scale(1.03);
 }
+
+/* Booking information modal */
+.booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  animation: modalFadeIn 0.25s ease;
+}
+
+.booking-modal-content {
+  background-image: url("/images/login_bg.jpg");
+  color: #222;
+  width: min(90%, 500px);
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  animation: modalSlideIn 0.3s ease;
+}
+
+.booking-modal-content h2 {
+  text-align: center;
+  color: #47850b;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.booking-modal-content ol {
+  padding-left: 25px;
+  margin-bottom: 25px;
+}
+
+.booking-modal-content li {
+  padding: 10px 5px;
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+.booking-modal-content li::marker {
+  color: #5ba80f;
+  font-weight: bold;
+}
+
+.booking-modal-content button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 11px 30px;
+
+  background-color: #5ba80f;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 16px;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.booking-modal-content button:hover {
+  background-color: #47850b;
+  transform: scale(1.05);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
