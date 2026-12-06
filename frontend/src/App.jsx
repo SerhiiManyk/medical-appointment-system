@@ -164,7 +164,7 @@ function App() {
   }
 
   function handleSpecializationSelect(specialization) {
-    setSelectedSpecialization(onSpecializationSelect);
+    setSelectedSpecialization(specialization);
     setShowDoctors(true);
   }
 
@@ -211,10 +211,11 @@ function App() {
           </button>
           <button
             onClick={() => {
-              setShowDoctors(true);
               setShowRegister(false);
               setShowLogin(false);
               setShowEditProfile(false);
+              setSelectedSpecialization(null);
+              setShowDoctors(true);
             }}
           >
             {translations[language].doctors}

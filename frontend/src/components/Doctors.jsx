@@ -26,7 +26,13 @@ function Doctors({ selectedSpecialization }) {
       });
   }, []);
 
-  const sortedDoctors = [...doctorList].sort((a, b) => {
+  const filteredDoctors = selectedSpecialization
+    ? doctorList.filter(
+        (doctor) => doctor.specialization === selectedSpecialization,
+      )
+    : doctorList;
+
+  const sortedDoctors = [...filteredDoctors].sort((a, b) => {
     const specializationCompare = a.specialization.localeCompare(
       b.specialization,
     );
@@ -37,6 +43,7 @@ function Doctors({ selectedSpecialization }) {
 
     return a.lastName.localeCompare(b.lastName);
   });
+
   return (
     <section className="doctors-page">
       <h1 className="doctors-title">Our Doctors</h1>

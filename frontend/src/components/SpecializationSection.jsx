@@ -43,7 +43,10 @@ function SpecializationSection({
         {specializationList.map((specialization) => (
           <article
             key={specialization.name}
-            onClick={() => onSpecializationSelect(specialization.value)}
+            onClick={() => {
+              console.log("Selected:", specialization.value);
+              onSpecializationSelect(specialization.value);
+            }}
           >
             <img src={specialization.image} alt={specialization.name} />
             <h4>{specialization.name}</h4>

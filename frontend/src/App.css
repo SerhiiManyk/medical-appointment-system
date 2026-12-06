@@ -172,3 +172,24 @@ nav button:hover {
     color: white;
   }
 }
+
+.specializations-grid article {
+  cursor: pointer;
+  border-radius: 12px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.specializations-grid article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.specializations-grid article img {
+  transition: transform 0.25s ease;
+}
+
+.specializations-grid article:hover img {
+  transform: scale(1.03);
+}
