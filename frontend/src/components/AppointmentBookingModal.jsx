@@ -1,10 +1,18 @@
-import { useState, useEffect } from "react";
+import "./AppointmentBookingModal.css";
 
-function AppointmentBookingModal() {
+function AppointmentBookingModal({ doctor, onClose }) {
   return (
-    <>
-      <h1>Hello</h1>
-    </>
+    <div className="appointment-modal" onClick={onClose}>
+      <div
+        className="appointment-modal-content"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <h1>
+          {doctor.firstName} {doctor.lastName}
+        </h1>
+        <button onClick={onClose}>Close</button>
+      </div>
+    </div>
   );
 }
 export default AppointmentBookingModal;

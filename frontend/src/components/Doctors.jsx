@@ -49,6 +49,10 @@ function Doctors({ selectedSpecialization }) {
   return (
     <section className="doctors-page">
       <h1 className="doctors-title">Our Doctors</h1>
+      <p>
+        Booking doctor:{" "}
+        {bookingDoctor ? bookingDoctor.firstName : "Not selected"}
+      </p>
       <div className="doctors-grid">
         {sortedDoctors.map((doctor) => (
           <article key={doctor.id}>
@@ -83,6 +87,12 @@ function Doctors({ selectedSpecialization }) {
             <button onClick={() => setSelectedDoctor(null)}>Close</button>
           </div>
         </div>
+      )}
+      {bookingDoctor && (
+        <AppointmentBookingModal
+          doctor={bookingDoctor}
+          onClose={() => setBookingDoctor(null)}
+        />
       )}
     </section>
   );
