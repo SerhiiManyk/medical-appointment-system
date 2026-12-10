@@ -47,6 +47,16 @@ public class TimeSlotController {
         return ResponseEntity.ok(resultList);
     }
 
+    @GetMapping("/schedule")
+    public ResponseEntity<List<TimeSlotResponse>> getAllScheduleTimeSlotsByDoctorId(@PathVariable Long doctorId) {
+
+        List<TimeSlot> timeSlotList = timeSlotService.getScheduleByDoctorId(doctorId);
+
+        List<TimeSlotResponse> resultList = timeSlotMapper.toTimeSlotResponseList(timeSlotList);
+
+        return ResponseEntity.ok(resultList);
+    }
+
     @GetMapping("/available")
     public ResponseEntity<List<TimeSlotResponse>> getAvailableTimeSlotsByDoctorId(@PathVariable Long doctorId) {
 

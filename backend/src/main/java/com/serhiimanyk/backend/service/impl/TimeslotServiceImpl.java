@@ -8,6 +8,7 @@ import com.serhiimanyk.backend.exception.InvalidTimeSlotException;
 import com.serhiimanyk.backend.exception.TimeSlotDoesNotBelongToDoctorException;
 import com.serhiimanyk.backend.exception.TimeSlotNotFoundException;
 import com.serhiimanyk.backend.repository.DoctorRepository;
+import com.serhiimanyk.backend.repository.PatientRepository;
 import com.serhiimanyk.backend.repository.TimeSlotRepository;
 import com.serhiimanyk.backend.service.DoctorService;
 import com.serhiimanyk.backend.service.TimeSlotService;
@@ -19,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -85,7 +87,7 @@ public class TimeslotServiceImpl implements TimeSlotService {
             throw new TimeSlotDoesNotBelongToDoctorException("Time slots doesn't belong to Doctor.");
         }
 
-        return timeSlotRepository.findAllByDoctorId(doctorId);
+        return timeSlotRepository.findAllByDoctorIdOrderByDateAscStartTimeAsc(doctorId);
     }
 
     @Override
@@ -157,6 +159,16 @@ public class TimeslotServiceImpl implements TimeSlotService {
             throw new InvalidTimeSlotException("Cannot delete booked time slot.");
         }
         timeSlotRepository.delete(timeSlot);
+    }
+
+    @Override
+    public List<TimeSlot> getScheduleByDoctorId(Long doctorId) {
+        Optional<Doctor> idDoctor = doctorRepository.findById(doctorId);
+
+        if (idDoctor.isPresent()) {
+            return timeSlotRepository.findAllByDoctorIdOrderByDateAscStartTimeAsc(doctorId);
+        }
+        throw new DoctorNotFoundException("Doctor not found.");
     }
 
     private Doctor getAuthenticatedDoctor() {

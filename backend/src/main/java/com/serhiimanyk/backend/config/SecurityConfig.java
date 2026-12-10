@@ -77,7 +77,8 @@ public class SecurityConfig {
 
                 .requestMatchers(HttpMethod.GET,
                         "/api/doctors/*/timeslots/available",
-                        "/api/doctors/*/timeslots/available/**"
+                        "/api/doctors/*/timeslots/available/**",
+                        "/api/doctors/*/timeslots/schedule"
                 ).hasAnyRole("DOCTOR", "PATIENT")
 
                 .requestMatchers(HttpMethod.GET, "/api/doctors/*/timeslots/**").hasRole("DOCTOR")
