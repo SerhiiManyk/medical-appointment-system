@@ -20,8 +20,16 @@ function AppointmentBookingModal({ doctor, onClose }) {
           },
         );
 
+        if (response.status === 401 || response.status === 403) {
+          throw new Error(
+            "Please log in or register to view the doctor's schedule and book an appointment.",
+          );
+        }
+
         if (!response.ok) {
-          throw new Error(`HTTP error: ${response.status}`);
+          throw new Error(
+            "Failed to load doctor's schedule. Please try again.",
+          );
         }
 
         const data = await response.json();
@@ -39,6 +47,10 @@ function AppointmentBookingModal({ doctor, onClose }) {
 
   const uniqueDates = [...new Set(timeSlots.map((timeSlot) => timeSlot.date))];
 
+  const uniqueTimes = [
+    ...new Set(timeSlots.map((timeSlot) => timeSlot.startTime)),
+  ].sort();
+
   return (
     <div className="appointment-modal" onClick={onClose}>
       <div
@@ -54,35 +66,73 @@ function AppointmentBookingModal({ doctor, onClose }) {
         ) : error ? (
           <p>{error}</p>
         ) : (
-          uniqueDates.map((date) => {
-            const dailySlots = timeSlots.filter(
-              (timeSlot) => timeSlot.date === date,
-            );
+          <table className="schedule-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
 
-            return (
-              <div key={date}>
-                <h3>{date}</h3>
-
-                {dailySlots.map((slot) => (
-                  <div
-                    key={slot.id}
-                    className={
-                      slot.status === "FREE"
-                        ? "free-slot"
-                        : slot.status === "BOOKED"
-                          ? "booked-slot"
-                          : "blocked-slot"
-                    }
-                  >
-                    <span>{slot.startTime}</span>
-                    <span>{slot.endTime}</span>
-                    <span>{slot.status}</span>
-                  </div>
+                {uniqueTimes.map((time) => (
+                  <th key={time}>{time}</th>
                 ))}
-              </div>
-            );
-          })
+              </tr>
+            </thead>
+
+            <tbody>
+              {uniqueDates.map((date) => {
+                const dailySlots = timeSlots.filter(
+                  (timeSlot) => timeSlot.date === date,
+                );
+
+                return (
+                  <tr key={date}>
+                    <td className="date-cell">
+                      <div>
+                        {new Date(date + "T00:00:00").toLocaleDateString(
+                          "en-GB",
+                        )}
+                      </div>
+                      <div>
+                        {new Date(date + "T00:00:00").toLocaleDateString(
+                          "en-GB",
+                          {
+                            weekday: "long",
+                          },
+                        )}
+                      </div>
+                    </td>
+
+                    {uniqueTimes.map((time) => {
+                      const slot = dailySlots.find(
+                        (timeSlot) => timeSlot.startTime === time,
+                      );
+
+                      return (
+                        <td
+                          key={time}
+                          className={
+                            !slot
+                              ? ""
+                              : slot.status === "FREE"
+                                ? "free-slot"
+                                : slot.status === "BOOKED"
+                                  ? "booked-slot"
+                                  : "blocked-slot"
+                          }
+                        >
+                          {slot ? slot.status : ""}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         )}
+
+        <p className="weekend-notice">
+          The clinic is closed on Saturdays and Sundays.
+        </p>
 
         <button onClick={onClose}>Close</button>
       </div>
