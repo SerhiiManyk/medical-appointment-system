@@ -5,6 +5,7 @@ function AppointmentBookingModal({ doctor, onClose }) {
   const [timeSlots, setTimeSlots] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState(null);
 
   useEffect(() => {
     async function loadTimeSlots() {
@@ -50,6 +51,14 @@ function AppointmentBookingModal({ doctor, onClose }) {
   const uniqueTimes = [
     ...new Set(timeSlots.map((timeSlot) => timeSlot.startTime)),
   ].sort();
+
+  let modalContent = null;
+
+  if (selectedSlot?.status === "FREE") {
+    modalContent = "Вікно бронювання";
+  } else if (selectedSlot?.status === "BOOKED") {
+    modalContent = "Повідомлення про зайнятий час";
+  }
 
   return (
     <div className="appointment-modal" onClick={onClose}>
@@ -118,9 +127,16 @@ function AppointmentBookingModal({ doctor, onClose }) {
                                   ? "booked-slot"
                                   : "blocked-slot"
                           }
-                        >
-                          {slot ? slot.status : ""}
-                        </td>
+                          onClick={() => {
+                            if (
+                              slot &&
+                              (slot.status === "FREE" ||
+                                slot.status === "BOOKED")
+                            ) {
+                              setSelectedSlot(slot);
+                            }
+                          }}
+                        ></td>
                       );
                     })}
                   </tr>
@@ -135,6 +151,7 @@ function AppointmentBookingModal({ doctor, onClose }) {
         </p>
 
         <button onClick={onClose}>Close</button>
+        {selectedSlot && <div>{modalContent}</div>}
       </div>
     </div>
   );
