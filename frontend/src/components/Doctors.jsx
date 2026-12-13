@@ -12,7 +12,7 @@ const specializationImages = {
   NEUROLOGIST: "/images/neurologist_ikon.jpg",
 };
 
-function Doctors({ selectedSpecialization }) {
+function Doctors({ selectedSpecialization, user }) {
   const [doctorList, setDoctorList] = useState([]);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [bookingDoctor, setBookingDoctor] = useState(null);
@@ -91,6 +91,7 @@ function Doctors({ selectedSpecialization }) {
       {bookingDoctor && (
         <AppointmentBookingModal
           doctor={bookingDoctor}
+          user={user}
           onClose={() => setBookingDoctor(null)}
         />
       )}

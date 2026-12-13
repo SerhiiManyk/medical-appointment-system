@@ -33,6 +33,7 @@ function App() {
           return;
         } else {
           const authResponse = await response.json();
+          console.log("Auth user:", authResponse);
           setUser(authResponse);
         }
       } catch (error) {
@@ -46,6 +47,7 @@ function App() {
   function handleLoginSuccess(authResponse) {
     setUser(authResponse);
     setShowLogin(false);
+    console.log("Login user:", authResponse);
   }
 
   async function handleLogout() {
@@ -194,7 +196,10 @@ function App() {
             setUser={setUser}
           />
         ) : showDoctors ? (
-          <Doctors selectedSpecialization={selectedSpecialization} />
+          <Doctors
+            selectedSpecialization={selectedSpecialization}
+            user={user}
+          />
         ) : (
           <>
             <section className="hero">

@@ -2,7 +2,7 @@ import "./AppointmentBookingModal.css";
 import BookingConfirmationModal from "./BookingConfirmationModal";
 import { useState, useEffect } from "react";
 
-function AppointmentBookingModal({ doctor, onClose }) {
+function AppointmentBookingModal({ doctor, onClose, user }) {
   const [timeSlots, setTimeSlots] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,6 +61,7 @@ function AppointmentBookingModal({ doctor, onClose }) {
         doctor={doctor}
         selectedSlot={selectedSlot}
         onCancel={onCancel}
+        user={user}
       />
     );
   } else if (selectedSlot?.status === "BOOKED") {
