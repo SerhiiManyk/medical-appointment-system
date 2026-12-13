@@ -62,6 +62,7 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
         selectedSlot={selectedSlot}
         onCancel={onCancel}
         user={user}
+        onBookingSuccess={handleBookingSuccess}
       />
     );
   } else if (selectedSlot?.status === "BOOKED") {
@@ -76,6 +77,14 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
 
   function onCancel() {
     setSelectedSlot(null);
+  }
+
+  function handleBookingSuccess() {
+    setTimeSlots((prevSlots) =>
+      prevSlots.map((slot) =>
+        slot.id === selectedSlot.id ? { ...slot, status: "BOOKED" } : slot,
+      ),
+    );
   }
 
   return (

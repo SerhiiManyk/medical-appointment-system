@@ -138,3 +138,27 @@
   font-size: 15px;
   -webkit-text-stroke: 0.3px black;
 }
+
+.occupied-slot-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+}
+
+.occupied-slot-modal h2 {
+  background-color: white;
+  color: #721c24;
+  padding: 30px;
+  border-radius: 12px;
+  margin: 0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+.occupied-slot-modal button {
+  margin-top: 15px;
+}

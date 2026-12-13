@@ -87,7 +87,7 @@ public class TimeslotServiceImpl implements TimeSlotService {
             throw new TimeSlotDoesNotBelongToDoctorException("Time slots doesn't belong to Doctor.");
         }
 
-        return timeSlotRepository.findAllByDoctorIdOrderByDateAscStartTimeAsc(doctorId);
+        return timeSlotRepository.findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(doctorId, LocalDate.now());
     }
 
     @Override
@@ -166,7 +166,7 @@ public class TimeslotServiceImpl implements TimeSlotService {
         Optional<Doctor> idDoctor = doctorRepository.findById(doctorId);
 
         if (idDoctor.isPresent()) {
-            return timeSlotRepository.findAllByDoctorIdOrderByDateAscStartTimeAsc(doctorId);
+            return timeSlotRepository.findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(doctorId, LocalDate.now());
         }
         throw new DoctorNotFoundException("Doctor not found.");
     }

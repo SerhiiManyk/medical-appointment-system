@@ -22,7 +22,10 @@ public interface TimeSlotRepository extends JpaRepository<TimeSlot, Long> {
             LocalTime startTime,
             LocalTime endTime);
 
-    List<TimeSlot> findAllByDoctorIdOrderByDateAscStartTimeAsc(Long id);
+    List<TimeSlot> findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(
+            Long doctorId,
+            LocalDate date
+    );
 
     List<TimeSlot> findByDoctorIdAndStatus(Long doctorId, TimeSlotStatus status);
 

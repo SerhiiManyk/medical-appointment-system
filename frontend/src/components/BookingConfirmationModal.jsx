@@ -1,10 +1,16 @@
 import { useState } from "react";
 import "./BookingConfirmationModal.css";
 
-function BookingConfirmationModal({ doctor, selectedSlot, onCancel, user }) {
-  console.log("Patient ID:", user.id);
-  console.log("Doctor ID:", doctor.id);
-  console.log("TimeSlot ID:", selectedSlot.id);
+function BookingConfirmationModal({
+  doctor,
+  selectedSlot,
+  onCancel,
+  user,
+  onBookingSuccess,
+}) {
+  const [isBooked, setIsBooked] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   const formattedDate = new Date(
     selectedSlot.date + "T00:00:00",
@@ -21,50 +27,81 @@ function BookingConfirmationModal({ doctor, selectedSlot, onCancel, user }) {
   };
 
   async function bookAppointment() {
-    const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
-      credentials: "include",
-    });
+    try {
+      setIsSubmitting(true);
+      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+        credentials: "include",
+      });
 
-    if (!csrfResponse.ok) {
-      console.error("Unable to initialize CSRF");
-      return;
+      if (!csrfResponse.ok) {
+        console.error("Unable to initialize CSRF");
+        setError("Unable to initialize CSRF");
+        return;
+      }
+
+      const cookies = document.cookie;
+      const xsrfCookie = cookies
+        .split("; ")
+        .find((cookie) => cookie.startsWith("XSRF-TOKEN="));
+      const xsrfToken = xsrfCookie?.split("=")[1];
+
+      if (!xsrfToken) {
+        console.error("CSRF token is missing");
+        setError("CSRF token is missing");
+        return;
+      }
+
+      const response = await fetch("http://localhost:8080/api/appointments", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "X-XSRF-TOKEN": xsrfToken,
+        },
+        body: JSON.stringify(appointmentData),
+      });
+
+      if (response.status !== 201) {
+        console.error("Appointment create fale:", response.status);
+        setError("Appointment create fale. Please try again");
+        return;
+      }
+      onBookingSuccess();
+      setIsBooked(true);
+    } catch (error) {
+      console.error("Failed to book an appointment:", error);
+      setError("Something went wrong. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const cookies = document.cookie;
-    const xsrfCookie = cookies
-      .split("; ")
-      .find((cookie) => cookie.startsWith("XSRF-TOKEN="));
-    const xsrfToken = xsrfCookie?.split("=")[1];
-
-    if (!xsrfToken) {
-      console.error("CSRF token is missing");
-      return;
-    }
-
-    const response = await fetch("http://localhost:8080/api/appointments", {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-        "X-XSRF-TOKEN": xsrfToken,
-      },
-      body: JSON.stringify(appointmentData),
-    });
   }
 
   return (
     <div className="booking-confirmation-overlay">
       <div className="booking-confirmation-content">
-        <h2>Confirm appointment</h2>
-        <div>
-          DATE: {formattedDate} {selectedSlot.startTime}-{selectedSlot.endTime}
-        </div>
-        <div>
-          DOCTOR: {doctor.firstName} {doctor.lastName}
-        </div>
-        <div>SPECIALIZATION: {doctor.specialization}</div>
-        <button onClick={bookAppointment}>Confirm appointment</button>
-        <button onClick={onCancel}>Cancel</button>
+        {isBooked ? (
+          <div>
+            <h2>Appointment successfully booked!</h2>
+            <button onClick={onCancel}>Close</button>
+          </div>
+        ) : (
+          <div>
+            <h2>Confirm appointment</h2>
+            {error && <div className="booking-error">{error}</div>}
+            <div>
+              DATE: {formattedDate} {selectedSlot.startTime}-
+              {selectedSlot.endTime}
+            </div>
+            <div>
+              DOCTOR: {doctor.firstName} {doctor.lastName}
+            </div>
+            <div>SPECIALIZATION: {doctor.specialization}</div>
+            <button onClick={bookAppointment} disabled={isSubmitting}>
+              {isSubmitting ? "Booking..." : "Confirm appointment"}
+            </button>
+            <button onClick={onCancel}>Cancel</button>
+          </div>
+        )}
       </div>
     </div>
   );
