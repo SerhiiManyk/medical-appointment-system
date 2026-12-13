@@ -1,0 +1,45 @@
+.booking-confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.booking-confirmation-content {
+  background-color: #ffffff;
+  color: #333333;
+  padding: 30px;
+  border-radius: 12px;
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.booking-confirmation-content h2 {
+  color: #347d20;
+  margin-bottom: 20px;
+}
+
+.booking-confirmation-content p {
+  color: #444444;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+.booking-confirmation-content button {
+  background-color: #5ba80f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 22px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.booking-confirmation-content button:hover {
+  background-color: #47850b;
+}

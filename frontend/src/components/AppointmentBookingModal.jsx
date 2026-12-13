@@ -1,4 +1,5 @@
 import "./AppointmentBookingModal.css";
+import BookingConfirmationModal from "./BookingConfirmationModal";
 import { useState, useEffect } from "react";
 
 function AppointmentBookingModal({ doctor, onClose }) {
@@ -55,9 +56,25 @@ function AppointmentBookingModal({ doctor, onClose }) {
   let modalContent = null;
 
   if (selectedSlot?.status === "FREE") {
-    modalContent = "Вікно бронювання";
+    modalContent = (
+      <BookingConfirmationModal
+        doctor={doctor}
+        selectedSlot={selectedSlot}
+        onCancel={onCancel}
+      />
+    );
   } else if (selectedSlot?.status === "BOOKED") {
-    modalContent = "Повідомлення про зайнятий час";
+    modalContent = (
+      <div className="occupied-slot-modal">
+        <h2>This time slot is already occupied.</h2>
+        <button onClick={() => setSelectedSlot(null)}>Return</button>
+      </div>
+    );
+  }
+  console.log("Modal content:", modalContent);
+
+  function onCancel() {
+    setSelectedSlot(null);
   }
 
   return (
@@ -128,12 +145,14 @@ function AppointmentBookingModal({ doctor, onClose }) {
                                   : "blocked-slot"
                           }
                           onClick={() => {
+                            console.log("Clicked slot:", slot);
                             if (
                               slot &&
                               (slot.status === "FREE" ||
                                 slot.status === "BOOKED")
                             ) {
                               setSelectedSlot(slot);
+                              console.log("Selected slot:", selectedSlot);
                             }
                           }}
                         ></td>
@@ -151,7 +170,7 @@ function AppointmentBookingModal({ doctor, onClose }) {
         </p>
 
         <button onClick={onClose}>Close</button>
-        {selectedSlot && <div>{modalContent}</div>}
+        {selectedSlot && modalContent}
       </div>
     </div>
   );
