@@ -19,6 +19,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
@@ -169,6 +171,22 @@ public class TimeslotServiceImpl implements TimeSlotService {
             return timeSlotRepository.findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(doctorId, LocalDate.now());
         }
         throw new DoctorNotFoundException("Doctor not found.");
+    }
+
+    @Override
+    public void blockTimeSlotsStartingWithin30Minutes() {
+
+        List<TimeSlot> slotList = timeSlotRepository.findAllByStatus(TimeSlotStatus.FREE);
+
+        LocalDateTime nowTime = LocalDateTime.now(ZoneId.of("Europe/Warsaw"));
+        LocalDateTime deadline = nowTime.plusMinutes(30);
+
+        slotList.forEach(slot -> {
+            LocalDateTime timeSlotTime = slot.getDate().atTime(slot.getStartTime());
+            if(timeSlotTime.isBefore(deadline)||timeSlotTime.isEqual(deadline)) {
+                slot.setStatus(TimeSlotStatus.BLOCKED);
+            }
+        });
     }
 
     private Doctor getAuthenticatedDoctor() {

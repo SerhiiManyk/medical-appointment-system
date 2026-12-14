@@ -22,4 +22,6 @@ public interface TimeSlotService {
     void deleteTimeSlot(Long doctorId, Long id);
 
     List<TimeSlot> getScheduleByDoctorId(Long doctorId);
+
+    void blockTimeSlotsStartingWithin30Minutes();
 }

@@ -77,4 +77,6 @@ public interface TimeSlotRepository extends JpaRepository<TimeSlot, Long> {
             @Param("date") LocalDate date,
             @Param("status") TimeSlotStatus status
     );
+
+    List<TimeSlot> findAllByStatus(TimeSlotStatus status);
 }

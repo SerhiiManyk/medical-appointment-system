@@ -25,6 +25,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.access.AccessDeniedException;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Collection;
 import java.util.List;
 
@@ -50,7 +52,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 
         Patient patient = patientService.getPatientFromAuthentication();
 
-        if (!(patient.getId().equals( request.getPatientId()))) {
+        if (!(patient.getId().equals(request.getPatientId()))) {
             throw new AccessDeniedException("You can only create appointments for yourself.");
         }
 
@@ -69,6 +71,15 @@ public class AppointmentServiceImpl implements AppointmentService {
                     "TimeSlot with id " + request.getTimeSlotId() + " does not belong to doctor with id " + request.getDoctorId());
         }
         if (appointmentRepository.existsByTimeSlot_IdAndStatus(timeSlot.getId(), AppointmentStatus.CREATED)) {
+            throw new InvalidTimeSlotException(
+                    "TimeSlot is not available."
+            );
+        }
+
+        LocalDateTime slotTime = timeSlot.getDate().atTime(timeSlot.getStartTime());
+        LocalDateTime deadline = LocalDateTime.now(ZoneId.of("Europe/Warsaw")).plusMinutes(30);
+
+        if(slotTime.isBefore(deadline) || slotTime.isEqual(deadline)) {
             throw new InvalidTimeSlotException(
                     "TimeSlot is not available."
             );
@@ -192,14 +203,14 @@ public class AppointmentServiceImpl implements AppointmentService {
                     "TimeSlot is not available."
             );
         }
-        if(appointmentRepository.existsByPatient_IdAndTimeSlot_DateAndTimeSlot_StartTimeAndTimeSlot_EndTimeAndStatusAndIdNot(
+        if (appointmentRepository.existsByPatient_IdAndTimeSlot_DateAndTimeSlot_StartTimeAndTimeSlot_EndTimeAndStatusAndIdNot(
                 appointment.getPatient().getId(),
                 newTimeSlot.getDate(),
                 newTimeSlot.getStartTime(),
                 newTimeSlot.getEndTime(),
                 AppointmentStatus.CREATED,
                 appointment.getId()
-        )){
+        )) {
             throw new InvalidTimeSlotException(
                     "Patient already has an appointment at this time."
             );

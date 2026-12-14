@@ -1,6 +1,7 @@
 package com.serhiimanyk.backend.scheduler;
 
 import com.serhiimanyk.backend.service.TimeSlotGenerationService;
+import com.serhiimanyk.backend.service.TimeSlotService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -12,6 +13,8 @@ import org.springframework.context.event.EventListener;
 public class TimeSlotScheduler {
 
     private final TimeSlotGenerationService timeSlotGenerationService;
+
+    private final TimeSlotService timeSlotService;
 
     @EventListener
     public void startAutomaticTimeSlotGeneration(ApplicationReadyEvent event){
@@ -29,5 +32,10 @@ public class TimeSlotScheduler {
         timeSlotGenerationService.deleteExpiredFreeTimeSlots();
 
         timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+    }
+
+    @Scheduled(cron = "0 */30 * * * *", zone = "Europe/Warsaw")
+    public void blockTimeSlotsStartingSoon(){
+        timeSlotService.blockTimeSlotsStartingWithin30Minutes();
     }
 }
