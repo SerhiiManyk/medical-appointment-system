@@ -48,6 +48,17 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
     loadTimeSlots();
   }, [doctor.id]);
 
+  const freeSlots = timeSlots.filter((slot) => slot.status === "FREE").length;
+  const bookedSlots = timeSlots.filter(
+    (slot) => slot.status === "BOOKED",
+  ).length;
+  const now = new Date();
+  const blockedSlots = timeSlots.filter(
+    (slot) =>
+      slot.status === "BLOCKED" ||
+      new Date(`${slot.date}T${slot.startTime}:00`) < now,
+  ).length;
+
   const uniqueDates = [...new Set(timeSlots.map((timeSlot) => timeSlot.date))];
 
   const uniqueTimes = [
@@ -97,6 +108,12 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
         <h1>
           {doctor.firstName} {doctor.lastName}
         </h1>
+
+        <div className="schedule-summary">
+          <span className="free-summary">FREE: {freeSlots}</span>
+          <span className="booked-summary">BOOKED: {bookedSlots}</span>
+          <span className="blocked-summary">BLOCKED: {blockedSlots}</span>
+        </div>
 
         {loading ? (
           <p>Loading schedule...</p>

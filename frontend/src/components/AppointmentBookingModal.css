@@ -173,3 +173,30 @@
   color: #333333;
   vertical-align: middle;
 }
+
+.schedule-summary {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 15px;
+  width: 75%;
+  margin: 0 auto 15px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  background-color: #5ba80f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.free-summary {
+  color: #155724;
+}
+
+.booked-summary {
+  color: #721c24;
+}
+
+.blocked-summary {
+  color: #333333;
+}
