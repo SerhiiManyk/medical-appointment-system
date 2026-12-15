@@ -17,6 +17,9 @@
   max-width: 90%;
   text-align: center;
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .booking-confirmation-content h2 {
@@ -57,4 +60,14 @@
   padding: 10px;
   margin: 12px 0;
   font-size: 14px;
+}
+
+.booking-confirmation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.booking-confirmation-buttons button {
+  margin-top: 0;
 }

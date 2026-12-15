@@ -17,16 +17,18 @@ public class TimeSlotScheduler {
     private final TimeSlotService timeSlotService;
 
     @EventListener
-    public void startAutomaticTimeSlotGeneration(ApplicationReadyEvent event){
+    public void startAutomaticTimeSlotGeneration(ApplicationReadyEvent event) {
         timeSlotGenerationService.deleteExpiredAppointmentsAndTimeSlots();
 
         timeSlotGenerationService.deleteExpiredFreeTimeSlots();
 
         timeSlotGenerationService.generateWeeklyTimeSlotsForAllDoctors();
+
+        timeSlotService.blockTimeSlotsStartingWithin30Minutes();
     }
 
     @Scheduled(cron = "0 5 0 * * *", zone = "Europe/Warsaw")
-    public void generateDailyTimeSlots(){
+    public void generateDailyTimeSlots() {
         timeSlotGenerationService.deleteExpiredAppointmentsAndTimeSlots();
 
         timeSlotGenerationService.deleteExpiredFreeTimeSlots();
@@ -35,7 +37,7 @@ public class TimeSlotScheduler {
     }
 
     @Scheduled(cron = "0 */30 * * * *", zone = "Europe/Warsaw")
-    public void blockTimeSlotsStartingSoon(){
+    public void blockTimeSlotsStartingSoon() {
         timeSlotService.blockTimeSlotsStartingWithin30Minutes();
     }
 }

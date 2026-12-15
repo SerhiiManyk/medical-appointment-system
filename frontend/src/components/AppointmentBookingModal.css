@@ -95,6 +95,7 @@
 .blocked-slot {
   background-color: #d3d3d3;
   color: #333;
+  cursor: not-allowed;
 }
 
 .schedule-table tbody td:first-child {
@@ -161,4 +162,14 @@
 
 .occupied-slot-modal button {
   margin-top: 15px;
+}
+
+.booked-slot svg {
+  color: #721c24;
+  vertical-align: middle;
+}
+
+.blocked-slot svg {
+  color: #333333;
+  vertical-align: middle;
 }

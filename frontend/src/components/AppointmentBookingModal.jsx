@@ -1,6 +1,7 @@
 import "./AppointmentBookingModal.css";
 import BookingConfirmationModal from "./BookingConfirmationModal";
 import { useState, useEffect } from "react";
+import { Lock, Ban } from "lucide-react";
 
 function AppointmentBookingModal({ doctor, onClose, user }) {
   const [timeSlots, setTimeSlots] = useState([]);
@@ -142,17 +143,24 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
                         (timeSlot) => timeSlot.startTime === time,
                       );
 
+                      const isPast =
+                        slot &&
+                        new Date(`${slot.date}T${slot.startTime}:00`) <
+                          new Date();
+
                       return (
                         <td
                           key={time}
                           className={
                             !slot
                               ? ""
-                              : slot.status === "FREE"
-                                ? "free-slot"
-                                : slot.status === "BOOKED"
-                                  ? "booked-slot"
-                                  : "blocked-slot"
+                              : isPast
+                                ? "blocked-slot"
+                                : slot.status === "FREE"
+                                  ? "free-slot"
+                                  : slot.status === "BOOKED"
+                                    ? "booked-slot"
+                                    : "blocked-slot"
                           }
                           onClick={() => {
                             console.log("Clicked slot:", slot);
@@ -165,7 +173,19 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
                               console.log("Selected slot:", selectedSlot);
                             }
                           }}
-                        ></td>
+                        >
+                          {!slot ? (
+                            ""
+                          ) : isPast || slot.status === "BLOCKED" ? (
+                            <Ban size={18} strokeWidth={2} />
+                          ) : slot.status === "FREE" ? (
+                            "FREE"
+                          ) : slot.status === "BOOKED" ? (
+                            <Lock size={18} strokeWidth={2} />
+                          ) : (
+                            <Ban size={18} strokeWidth={2} />
+                          )}
+                        </td>
                       );
                     })}
                   </tr>

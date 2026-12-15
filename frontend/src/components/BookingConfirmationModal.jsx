@@ -96,10 +96,12 @@ function BookingConfirmationModal({
               DOCTOR: {doctor.firstName} {doctor.lastName}
             </div>
             <div>SPECIALIZATION: {doctor.specialization}</div>
-            <button onClick={bookAppointment} disabled={isSubmitting}>
-              {isSubmitting ? "Booking..." : "Confirm appointment"}
-            </button>
-            <button onClick={onCancel}>Cancel</button>
+            <div className="booking-confirmation-buttons">
+              <button onClick={bookAppointment} disabled={isSubmitting}>
+                {isSubmitting ? "Booking..." : "Confirm appointment"}
+              </button>
+              <button onClick={onCancel}>Cancel</button>
+            </div>
           </div>
         )}
       </div>
