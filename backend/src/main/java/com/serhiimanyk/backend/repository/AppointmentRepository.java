@@ -28,4 +28,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     long countByTimeSlot_IdAndStatus(Long timeSlotId, AppointmentStatus status);
 
     void deleteByTimeSlot_DateBefore(LocalDate date);
+
+    List<Appointment> findByPatientIdOrderByTimeSlot_dateAscTimeSlot_startTimeAsc(Long id);
 }

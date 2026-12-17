@@ -37,6 +37,14 @@ public class AppointmentController {
         return ResponseEntity.created(uri).body(response);
     }
 
+    @GetMapping("/my")
+    public ResponseEntity<List<AppointmentResponse>> getMyPatientAppointments() {
+        List<AppointmentResponse> resultList =
+                appointmentMapper.toResponseList(appointmentService.getMyAppointments());
+
+        return ResponseEntity.ok(resultList);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<AppointmentResponse> getAppointmentById(@PathVariable Long id) {
 

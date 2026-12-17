@@ -110,9 +110,9 @@ public class AppointmentServiceImpl implements AppointmentService {
             if (!patientService.isCurrentPatient(id)) {
                 throw new AccessDeniedException("You can only see your appointments.");
             }
-            return appointmentRepository.findByPatientId(id);
+            return appointmentRepository.findByPatientIdOrderByTimeSlot_dateAscTimeSlot_startTimeAsc(id);
         } else if (role == Role.DOCTOR) {
-            return appointmentRepository.findByPatientId(id);
+            return appointmentRepository.findByPatientIdOrderByTimeSlot_dateAscTimeSlot_startTimeAsc(id);
         } else {
             throw new AccessDeniedException("You don't have access to these appointments");
         }
@@ -248,6 +248,13 @@ public class AppointmentServiceImpl implements AppointmentService {
             throw new AccessDeniedException("You don't have access to this appointment");
         }
         return appointment;
+    }
+
+    @Override
+    public List<Appointment> getMyAppointments() {
+        Patient currentPatient = patientService.getPatientFromAuthentication();
+
+        return getAppointmentsByPatientId(currentPatient.getId());
     }
 
     private Appointment getAppointmentForCurrentUser(Long appointmentId) {

@@ -200,3 +200,17 @@
 .blocked-summary {
   color: #333333;
 }
+
+.free-slot:hover {
+  background-color: #b1dfbb;
+  cursor: pointer;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+.booked-slot:hover {
+  background-color: #f50000;
+  cursor: pointer;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}

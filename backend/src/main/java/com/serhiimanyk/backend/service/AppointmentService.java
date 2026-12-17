@@ -25,4 +25,6 @@ public interface AppointmentService {
 
     Appointment getAppointmentByIdForDoctor(Long id);
 
+    List<Appointment> getMyAppointments();
+
 }
