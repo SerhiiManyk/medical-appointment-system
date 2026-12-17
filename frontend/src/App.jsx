@@ -16,6 +16,7 @@ function App() {
   const [showDoctors, setShowDoctors] = useState(false);
   const [selectedSpecialization, setSelectedSpecialization] = useState(null);
   const [showBookingInfo, setShowBookingInfo] = useState(false);
+  const [showAppointments, setShowAppointments] = useState(false);
 
   useEffect(() => {
     async function checkSession() {
@@ -85,6 +86,7 @@ function App() {
       setShowRegister(false);
       setShowEditProfile(false);
       setShowDoctors(false);
+      setShowAppointments(false);
     } catch (error) {
       console.error("Logout error:", error);
     }
@@ -99,6 +101,7 @@ function App() {
     setShowRegister(false);
     setShowEditProfile(false);
     setShowDoctors(false);
+    setShowAppointments(false);
   }
 
   function handleSpecializationSelect(specialization) {
@@ -138,6 +141,7 @@ function App() {
                 setShowEditProfile(true);
                 setShowRegister(false);
                 setShowLogin(false);
+                setShowAppointments(false);
               }
             }}
           >
@@ -154,11 +158,26 @@ function App() {
               setShowEditProfile(false);
               setSelectedSpecialization(null);
               setShowDoctors(true);
+              setShowAppointments(false);
             }}
           >
             {translations[language].doctors}
           </button>
-          <a href="#appointments">{translations[language].appointments}</a>
+          <button
+            onClick={() => {
+              if (!user || user.role !== "PATIENT") {
+                return;
+              }
+              setShowAppointments(true);
+              setShowRegister(false);
+              setShowLogin(false);
+              setShowEditProfile(false);
+              setSelectedSpecialization(null);
+              setShowDoctors(false);
+            }}
+          >
+            {translations[language].appointments}
+          </button>
           <button
             onClick={() => {
               if (user) {
@@ -200,6 +219,8 @@ function App() {
             selectedSpecialization={selectedSpecialization}
             user={user}
           />
+        ) : showAppointments ? (
+          <h2>My Appointments</h2>
         ) : (
           <>
             <section className="hero">
