@@ -6,6 +6,7 @@ import Register from "./components/Register";
 import EditProfile from "./components/EditProfile";
 import Doctors from "./components/Doctors";
 import { translations } from "./translations";
+import Appointments from "./components/Appointments";
 
 function App() {
   const [language, setLanguage] = useState("en");
@@ -220,7 +221,7 @@ function App() {
             user={user}
           />
         ) : showAppointments ? (
-          <h2>My Appointments</h2>
+          <Appointments />
         ) : (
           <>
             <section className="hero">
