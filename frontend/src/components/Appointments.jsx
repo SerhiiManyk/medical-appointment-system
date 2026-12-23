@@ -41,6 +41,63 @@ function Appointments() {
     loadAppointments();
   }, []);
 
+  async function cancelAppointment(appointmentId) {
+    setError("");
+
+    try {
+      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+        credentials: "include",
+      });
+
+      if (!csrfResponse.ok) {
+        console.error("Unable to initialize CSRF");
+        setError("Unable to initialize CSRF");
+        return;
+      }
+
+      const cookies = document.cookie;
+      const xsrfCookie = cookies
+        .split("; ")
+        .find((cookie) => cookie.startsWith("XSRF-TOKEN="));
+      const xsrfToken = xsrfCookie?.split("=")[1];
+
+      if (!xsrfToken) {
+        console.error("CSRF token is missing");
+        setError("CSRF token is missing");
+        return;
+      }
+
+      const response = await fetch(
+        `http://localhost:8080/api/appointments/${appointmentId}/cancel`,
+        {
+          method: "PATCH",
+          credentials: "include",
+          headers: {
+            "X-XSRF-TOKEN": xsrfToken,
+          },
+        },
+      );
+      if (response.status === 401 || response.status === 403) {
+        throw new Error("Something wrong. Please try again later");
+      }
+
+      if (!response.ok) {
+        throw new Error("Failed cancel. Please try again.");
+      }
+      const updatedAppointment = await response.json();
+
+      setAppointments((prevAppointments) =>
+        prevAppointments.map((appointment) =>
+          appointment.id === updatedAppointment.id
+            ? updatedAppointment
+            : appointment,
+        ),
+      );
+    } catch (error) {
+      setError(error.message);
+    }
+  }
+
   return (
     <div>
       <h1>APPOINTMENTS</h1>
@@ -61,6 +118,7 @@ function Appointments() {
                 <th>Time</th>
                 <th>Status</th>
                 <th>Comment</th>
+                <th>Options</th>
               </tr>
             </thead>
             <tbody>
@@ -77,6 +135,18 @@ function Appointments() {
                   <td>{appointment.status}</td>
                   <td>
                     {appointment.comment ? appointment.comment : "No coments"}
+                  </td>
+                  <td>
+                    {appointment.status === "CREATED" && (
+                      <>
+                        <button
+                          onClick={() => cancelAppointment(appointment.id)}
+                        >
+                          Cancel
+                        </button>
+                        <button>Reschedule</button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}
