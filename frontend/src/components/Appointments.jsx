@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+import RescheduleAppointmentModal from "./RescheduleAppointmentModal";
 
 function Appointments() {
   const [appointments, setAppointments] = useState([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedAppointment, setSelectedAppointment] = useState(null);
 
   useEffect(() => {
     async function loadAppointments() {
@@ -144,7 +146,11 @@ function Appointments() {
                         >
                           Cancel
                         </button>
-                        <button>Reschedule</button>
+                        <button
+                          onClick={() => setSelectedAppointment(appointment)}
+                        >
+                          Reschedule
+                        </button>
                       </>
                     )}
                   </td>
@@ -152,6 +158,13 @@ function Appointments() {
               ))}
             </tbody>
           </table>
+          {selectedAppointment && (
+            <RescheduleAppointmentModal
+              appointment={selectedAppointment}
+              onClose={() => setSelectedAppointment(null)}
+              onRescheduleSuccess={() => {}}
+            />
+          )}
         </div>
       )}
     </div>
