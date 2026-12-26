@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
+import Doctors from "./Doctors";
 
 function RescheduleAppointmentModal({
   appointment,
   onClose,
   onRescheduleSuccess,
+  user,
 }) {
   const [timeSlots, setTimeSlots] = useState([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [step, setStep] = useState("confirmation");
 
   useEffect(() => {
     async function loadTimeSlots() {
@@ -48,15 +51,23 @@ function RescheduleAppointmentModal({
 
   return (
     <div>
-      <h1>RescheduleAppointmentModal.jsx</h1>
       <div>
-        Doctor: {appointment.doctorFirstName} {appointment.doctorLastName}
+        {step === "confirmation" ? (
+          <h1>RescheduleAppointmen?</h1>
+        ) : step === "doctorChange" ? (
+          <Doctors
+            selectedSpecialization={appointment.specialization}
+            user={user}
+            mode="reschedule"
+            appointment={appointment}
+            onRescheduleSuccess={onRescheduleSuccess}
+          />
+        ) : (
+          <div>{step}</div>
+        )}
       </div>
-      <div>Date: {appointment.date}</div>
-      <div>
-        Time: {appointment.startTime} - {appointment.endTime}
-      </div>
-      <button onClick={onClose}>Close</button>
+      <button onClick={() => setStep("doctorChange")}>Confirm</button>
+      <button onClick={onClose}>Cancel</button>
     </div>
   );
 }

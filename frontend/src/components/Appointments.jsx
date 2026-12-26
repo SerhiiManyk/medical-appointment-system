@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import RescheduleAppointmentModal from "./RescheduleAppointmentModal";
 
-function Appointments() {
+function Appointments({ user }) {
   const [appointments, setAppointments] = useState([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -100,6 +100,16 @@ function Appointments() {
     }
   }
 
+  function handleRescheduleSuccess(updatedAppointment) {
+    setAppointments((prevAppointments) =>
+      prevAppointments.map((appointment) =>
+        appointment.id === updatedAppointment.id
+          ? updatedAppointment
+          : appointment,
+      ),
+    );
+  }
+
   return (
     <div>
       <h1>APPOINTMENTS</h1>
@@ -162,7 +172,8 @@ function Appointments() {
             <RescheduleAppointmentModal
               appointment={selectedAppointment}
               onClose={() => setSelectedAppointment(null)}
-              onRescheduleSuccess={() => {}}
+              onRescheduleSuccess={handleRescheduleSuccess}
+              user={user}
             />
           )}
         </div>

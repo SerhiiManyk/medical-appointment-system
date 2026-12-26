@@ -221,7 +221,7 @@ function App() {
             user={user}
           />
         ) : showAppointments ? (
-          <Appointments />
+          <Appointments user={user} />
         ) : (
           <>
             <section className="hero">

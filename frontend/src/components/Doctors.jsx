@@ -12,7 +12,13 @@ const specializationImages = {
   NEUROLOGIST: "/images/neurologist_ikon.jpg",
 };
 
-function Doctors({ selectedSpecialization, user }) {
+function Doctors({
+  selectedSpecialization,
+  user,
+  mode = "create",
+  appointment,
+  onRescheduleSuccess,
+}) {
   const [doctorList, setDoctorList] = useState([]);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [bookingDoctor, setBookingDoctor] = useState(null);
@@ -93,6 +99,9 @@ function Doctors({ selectedSpecialization, user }) {
           doctor={bookingDoctor}
           user={user}
           onClose={() => setBookingDoctor(null)}
+          mode={mode}
+          appointment={appointment}
+          onRescheduleSuccess={onRescheduleSuccess}
         />
       )}
     </section>

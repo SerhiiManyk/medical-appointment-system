@@ -1,9 +1,17 @@
 import "./AppointmentBookingModal.css";
 import BookingConfirmationModal from "./BookingConfirmationModal";
+import RescheduleConfirmationModal from "./RescheduleConfirmationModal";
 import { useState, useEffect } from "react";
 import { Lock, Ban } from "lucide-react";
 
-function AppointmentBookingModal({ doctor, onClose, user }) {
+function AppointmentBookingModal({
+  doctor,
+  onClose,
+  user,
+  mode,
+  appointment,
+  onRescheduleSuccess,
+}) {
   const [timeSlots, setTimeSlots] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -68,15 +76,18 @@ function AppointmentBookingModal({ doctor, onClose, user }) {
   let modalContent = null;
 
   if (selectedSlot?.status === "FREE") {
-    modalContent = (
-      <BookingConfirmationModal
-        doctor={doctor}
-        selectedSlot={selectedSlot}
-        onCancel={onCancel}
-        user={user}
-        onBookingSuccess={handleBookingSuccess}
-      />
-    );
+    modalContent =
+      mode === "reschedule" ? (
+        <RescheduleConfirmationModal />
+      ) : (
+        <BookingConfirmationModal
+          doctor={doctor}
+          selectedSlot={selectedSlot}
+          onCancel={onCancel}
+          user={user}
+          onBookingSuccess={handleBookingSuccess}
+        />
+      );
   } else if (selectedSlot?.status === "BOOKED") {
     modalContent = (
       <div className="occupied-slot-modal">
