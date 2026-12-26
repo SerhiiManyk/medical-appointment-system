@@ -108,6 +108,7 @@ function Appointments({ user }) {
           : appointment,
       ),
     );
+    setSelectedAppointment(null);
   }
 
   return (

@@ -78,7 +78,13 @@ function AppointmentBookingModal({
   if (selectedSlot?.status === "FREE") {
     modalContent =
       mode === "reschedule" ? (
-        <RescheduleConfirmationModal />
+        <RescheduleConfirmationModal
+          appointment={appointment}
+          doctor={doctor}
+          selectedSlot={selectedSlot}
+          onCancel={onCancel}
+          onRescheduleSuccess={onRescheduleSuccess}
+        />
       ) : (
         <BookingConfirmationModal
           doctor={doctor}
