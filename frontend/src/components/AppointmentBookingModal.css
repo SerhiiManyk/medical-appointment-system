@@ -214,3 +214,7 @@
   transform: scale(1.05);
   transition: all 0.2s ease;
 }
+
+.appointment-modal-content button {
+  margin: 10px 12px;
+}

@@ -1,0 +1,126 @@
+.appointments-container {
+  padding: 30px 20px;
+  min-height: 100vh;
+  background-image: url("/images/login_bg.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.appointments-container h1 {
+  text-align: center;
+  color: white;
+  background-color: #5ba80f;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 0 0 25px;
+  text-decoration: underline;
+  text-decoration-color: black;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.appointments-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: black;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.appointments-table th {
+  background-image: url("/images/specializations_bg.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 15px 12px;
+  text-align: center;
+  text-shadow: 1px 1px 3px black;
+}
+
+.appointments-table td {
+  padding: 12px;
+  text-align: center;
+  background-color: rgba(91, 168, 15, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.appointment-status.created {
+  color: #47850b;
+  background-color: rgba(91, 168, 15, 0.15);
+}
+.appointment-status.cancelled {
+  color: #c62828;
+  background-color: rgba(244, 67, 54, 0.12);
+}
+
+.appointment-status.completed {
+  color: #666;
+  background-color: rgba(128, 128, 128, 0.15);
+}
+
+.appointment-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.appointment-row.created td {
+  background-color: rgba(91, 168, 15, 0.12);
+}
+
+.appointment-row.cancelled td {
+  background-color: rgba(244, 67, 54, 0.12);
+}
+
+.appointment-row.completed td {
+  background-color: rgba(128, 128, 128, 0.15);
+}
+
+/* Загальні стилі кнопок */
+.cancel-appointment-button,
+.reschedule-appointment-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+/* Cancel — червона */
+.cancel-appointment-button {
+  background-color: rgba(220, 53, 69, 0.15);
+  color: #c62828;
+  border: 1px solid rgba(198, 40, 40, 0.5);
+}
+
+.reschedule-appointment-button {
+  background-color: rgba(91, 168, 15, 0.15);
+  color: #47850b;
+  border: 1px solid rgba(71, 133, 11, 0.5);
+}
+
+.cancel-appointment-button:hover {
+  background-color: rgba(220, 53, 69, 0.3);
+}
+
+.reschedule-appointment-button:hover {
+  background-color: rgba(91, 168, 15, 0.3);
+}
+
+.cancel-appointment-button:active,
+.reschedule-appointment-button:active {
+  transform: scale(0.97);
+}
+
+.cancel-appointment-button {
+  margin-right: 8px;
+}

@@ -126,13 +126,19 @@ function AppointmentBookingModal({
           {doctor.firstName} {doctor.lastName}
         </h1>
 
-        <div className="schedule-summary">
-          <span className="free-summary">FREE: {freeSlots}</span>
-          <span className="booked-summary">BOOKED: {bookedSlots}</span>
-          <span className="blocked-summary">BLOCKED: {blockedSlots}</span>
-        </div>
+        {!selectedSlot && (
+          <div className="schedule-summary">
+            <span className="free-summary">FREE: {freeSlots}</span>
+            <span className="booked-summary">BOOKED: {bookedSlots}</span>
+            <span className="blocked-summary">BLOCKED: {blockedSlots}</span>
+          </div>
+        )}
 
-        {loading ? (
+        {selectedSlot?.status === "FREE" ? (
+          modalContent
+        ) : selectedSlot?.status === "BOOKED" ? (
+          modalContent
+        ) : loading ? (
           <p>Loading schedule...</p>
         ) : error ? (
           <p>{error}</p>
@@ -229,12 +235,15 @@ function AppointmentBookingModal({
           </table>
         )}
 
-        <p className="weekend-notice">
-          The clinic is closed on Saturdays and Sundays.
-        </p>
+        {!selectedSlot && (
+          <>
+            <p className="weekend-notice">
+              The clinic is closed on Saturdays and Sundays.
+            </p>
 
-        <button onClick={onClose}>Close</button>
-        {selectedSlot && modalContent}
+            <button onClick={onClose}>Close</button>
+          </>
+        )}
       </div>
     </div>
   );

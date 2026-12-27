@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import RescheduleAppointmentModal from "./RescheduleAppointmentModal";
+import "./Appointments.css";
 
 function Appointments({ user }) {
   const [appointments, setAppointments] = useState([]);
@@ -112,7 +113,7 @@ function Appointments({ user }) {
   }
 
   return (
-    <div>
+    <div className="appointments-container">
       <h1>APPOINTMENTS</h1>
       {isLoading ? (
         <h2>Loading appointments</h2>
@@ -121,8 +122,8 @@ function Appointments({ user }) {
       ) : appointments.length === 0 ? (
         <h2>You have no appointments.</h2>
       ) : (
-        <div>
-          <table>
+        <div className="appointments-table-wrapper">
+          <table className="appointments-table">
             <thead>
               <tr>
                 <th>Doctor</th>
@@ -136,7 +137,10 @@ function Appointments({ user }) {
             </thead>
             <tbody>
               {appointments.map((appointment) => (
-                <tr key={appointment.id}>
+                <tr
+                  key={appointment.id}
+                  className={`appointment-row ${appointment.status.toLowerCase()}`}
+                >
                   <td>
                     {appointment.doctorFirstName} {appointment.doctorLastName}
                   </td>
@@ -145,19 +149,27 @@ function Appointments({ user }) {
                   <td>
                     {appointment.startTime} - {appointment.endTime}
                   </td>
-                  <td>{appointment.status}</td>
                   <td>
-                    {appointment.comment ? appointment.comment : "No coments"}
+                    <span
+                      className={`appointment-status ${appointment.status.toLowerCase()}`}
+                    >
+                      {appointment.status}
+                    </span>
+                  </td>
+                  <td>
+                    {appointment.comment ? appointment.comment : "No comments"}
                   </td>
                   <td>
                     {appointment.status === "CREATED" && (
                       <>
                         <button
+                          className="cancel-appointment-button"
                           onClick={() => cancelAppointment(appointment.id)}
                         >
                           Cancel
                         </button>
                         <button
+                          className="reschedule-appointment-button"
                           onClick={() => setSelectedAppointment(appointment)}
                         >
                           Reschedule

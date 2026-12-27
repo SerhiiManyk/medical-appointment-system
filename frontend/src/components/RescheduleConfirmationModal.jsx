@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./RescheduleConfirmationModal.css";
 
 function RescheduleConfirmationModal({
   appointment,
@@ -62,10 +63,10 @@ function RescheduleConfirmationModal({
   }
 
   return (
-    <div>
+    <div className="reschedule-final-content">
       <h1>You are changing your appointment </h1>
       <h3>Your previous appointment was :</h3>
-      <div>
+      <div className="appointment-details previous-appointment">
         <div>
           Doctor: {appointment.doctorFirstName} {appointment.doctorLastName}
         </div>
@@ -76,7 +77,7 @@ function RescheduleConfirmationModal({
         </div>
       </div>
       <h3>Your new appointment is : </h3>
-      <div>
+      <div className="appointment-details new-appointment">
         <div>
           Doctor: {doctor.firstName} {doctor.lastName}
         </div>

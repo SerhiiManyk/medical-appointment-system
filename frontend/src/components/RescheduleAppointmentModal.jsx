@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Doctors from "./Doctors";
+import "./RescheduleAppointmentModal.css";
 
 function RescheduleAppointmentModal({
   appointment,
@@ -50,10 +51,21 @@ function RescheduleAppointmentModal({
   }, [appointment.doctorId]);
 
   return (
-    <div>
-      <div>
+    <div className="appointment-modal" onClick={onClose}>
+      <div
+        className={`appointment-modal-content ${
+          step === "confirmation" ? "reschedule-confirmation-content" : ""
+        }`}
+        onClick={(event) => event.stopPropagation()}
+      >
         {step === "confirmation" ? (
-          <h1>RescheduleAppointmen?</h1>
+          <>
+            <h1>RescheduleAppointmen?</h1>
+            <p className="reschedule-warning">
+              Please note: If you confirm the rescheduling, your current
+              appointment will be cancelled and replaced with the new one.
+            </p>
+          </>
         ) : step === "doctorChange" ? (
           <Doctors
             selectedSpecialization={appointment.specialization}
@@ -65,9 +77,11 @@ function RescheduleAppointmentModal({
         ) : (
           <div>{step}</div>
         )}
+        {step === "confirmation" && (
+          <button onClick={() => setStep("doctorChange")}>Confirm</button>
+        )}
+        <button onClick={onClose}>Cancel</button>
       </div>
-      <button onClick={() => setStep("doctorChange")}>Confirm</button>
-      <button onClick={onClose}>Cancel</button>
     </div>
   );
 }
