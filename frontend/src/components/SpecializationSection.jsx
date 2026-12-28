@@ -1,30 +1,40 @@
+import { imagePath } from "../utils/imagePath";
+
 const specializationList = [
   {
     name: "Family Doctor",
     value: "FAMILY_DOCTOR",
-    image: "/images/familydoctor-iconjpg.jpg",
+    image: imagePath("/images/familydoctor-iconjpg.jpg"),
   },
   {
     name: "Cardiologist",
     value: "CARDIOLOGIST",
-    image: "/images/cardiologist-ikon.jpg",
+    image: imagePath("/images/cardiologist-ikon.jpg"),
   },
-  { name: "Dentist", value: "DENTIST", image: "/images/dentist-icon.jpg" },
-  { name: "Surgeon", value: "SURGEON", image: "/images/surgery_ikon.jpg" },
+  {
+    name: "Dentist",
+    value: "DENTIST",
+    image: imagePath("/images/dentist-icon.jpg"),
+  },
+  {
+    name: "Surgeon",
+    value: "SURGEON",
+    image: imagePath("/images/surgery_ikon.jpg"),
+  },
   {
     name: "Dermatologist",
     value: "DERMATOLOGIST",
-    image: "/images/dermatolog-icon.jpg",
+    image: imagePath("/images/dermatolog-icon.jpg"),
   },
   {
     name: "Pediatrician",
     value: "PEDIATRICIAN",
-    image: "/images/pediatrican_ikon.jpg",
+    image: imagePath("/images/pediatrican_ikon.jpg"),
   },
   {
     name: "Neurologist",
     value: "NEUROLOGIST",
-    image: "/images/neurologist_ikon.jpg",
+    image: imagePath("/images/neurologist_ikon.jpg"),
   },
 ];
 

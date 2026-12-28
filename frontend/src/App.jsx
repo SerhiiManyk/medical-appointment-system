@@ -114,7 +114,10 @@ function App() {
     <>
       <header>
         <div className="logo">
-          <img src="/images/ikon-header.jpg" alt="Medical logo" />
+          <img
+            src={`${import.meta.env.BASE_URL}images/ikon-header.jpg`}
+            alt="Medical logo"
+          />
           <h1>{translations[language].title}</h1>
         </div>
 

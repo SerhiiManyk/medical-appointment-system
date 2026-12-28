@@ -1,5 +1,6 @@
 import "./Login.css";
 import { useState } from "react";
+import { imagePath } from "../utils/imagePath";
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -72,7 +73,7 @@ function Login({ onLogin }) {
     <section className="login-page">
       <div className="login-container">
         <div className="login-image">
-          <img src="/images/logo_image.jpg" alt="Login" />
+          <img src={imagePath("images/logo_image.jpg")} alt="Login" />
         </div>
         <div className="login-form">
           <h2>Login</h2>

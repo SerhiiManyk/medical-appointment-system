@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import "./Doctors.css";
 import AppointmentBookingModal from "./AppointmentBookingModal";
+import { imagePath } from "../utils/imagePath";
 
 const specializationImages = {
-  FAMILY_DOCTOR: "/images/familydoctor-iconjpg.jpg",
-  CARDIOLOGIST: "/images/cardiologist-ikon.jpg",
-  DENTIST: "/images/dentist-icon.jpg",
-  SURGEON: "/images/surgery_ikon.jpg",
-  DERMATOLOGIST: "/images/dermatolog-icon.jpg",
-  PEDIATRICIAN: "/images/pediatrican_ikon.jpg",
-  NEUROLOGIST: "/images/neurologist_ikon.jpg",
+  FAMILY_DOCTOR: imagePath("images/familydoctor-iconjpg.jpg"),
+  CARDIOLOGIST: imagePath("images/cardiologist-ikon.jpg"),
+  DENTIST: imagePath("images/dentist-icon.jpg"),
+  SURGEON: imagePath("images/surgery_ikon.jpg"),
+  DERMATOLOGIST: imagePath("images/dermatolog-icon.jpg"),
+  PEDIATRICIAN: imagePath("images/pediatrican_ikon.jpg"),
+  NEUROLOGIST: imagePath("images/neurologist_ikon.jpg"),
 };
 
 function Doctors({
