@@ -1,0 +1,31 @@
+.reschedule-confirmation-content {
+  width: 90%;
+  max-width: 450px;
+  min-height: auto;
+  max-height: 90vh;
+  overflow: auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.reschedule-confirmation-content button {
+  margin: 15px 10px 0;
+  padding: 10px 20px;
+}
+
+.reschedule-confirmation-content h1 {
+  color: black;
+  text-decoration: underline;
+  text-decoration-color: white;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+  font-size: clamp(20px, 4vw, 28px);
+}
+
+.reschedule-warning {
+  margin: 25px 0;
+  color: white;
+  font-size: 16px;
+  line-height: 1.5;
+}

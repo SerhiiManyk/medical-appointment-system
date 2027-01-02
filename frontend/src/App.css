@@ -1,0 +1,290 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-image: url("/images/header-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 10px 20px;
+  gap: 30px;
+  flex-wrap: wrap;
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.language-switcher {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+nav a,
+nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 40px;
+  padding: 0 18px;
+
+  background-color: #5ba80f;
+  color: #000000;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+nav a:hover,
+nav button:hover {
+  background-color: #47850b;
+  transform: scale(1.05);
+}
+
+.logo h1 {
+  line-height: 1;
+}
+
+.logo img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.language-switcher button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.language-switcher button:hover {
+  transform: scale(1.2);
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 20px;
+  min-height: 150px;
+  background-color: #5ba80f;
+}
+
+.hero button {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #9f5909;
+  color: white;
+  transition: background-color 0.2s ease;
+  margin-top: 20px;
+}
+
+.hero button:hover {
+  transform: scale(1.1);
+  color: #050000;
+}
+
+.hero p {
+  color: #000000;
+}
+
+.specializations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.specializations-grid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.specializations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+
+  background-image: url("/images/specializations_bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.specializations-title {
+  background-color: #9f5909;
+  color: white;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.specializations-grid article h4 {
+  color: black;
+}
+
+.user-name {
+  font-size: 22px;
+  font-weight: 600;
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid black;
+  margin-top: 6px;
+}
+
+.user-role {
+  animation: roleColorChange 3s infinite alternate;
+}
+
+@keyframes roleColorChange {
+  from {
+    color: black;
+  }
+  to {
+    color: white;
+  }
+}
+
+.specializations-grid article {
+  cursor: pointer;
+  border-radius: 12px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.specializations-grid article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.specializations-grid article img {
+  transition: transform 0.25s ease;
+}
+
+.specializations-grid article:hover img {
+  transform: scale(1.03);
+}
+
+/* Booking information modal */
+.booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  animation: modalFadeIn 0.25s ease;
+}
+
+.booking-modal-content {
+  background-image: url("/images/login_bg.jpg");
+  color: #222;
+  width: min(90%, 500px);
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  animation: modalSlideIn 0.3s ease;
+}
+
+.booking-modal-content h2 {
+  text-align: center;
+  color: #47850b;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.booking-modal-content ol {
+  padding-left: 25px;
+  margin-bottom: 25px;
+}
+
+.booking-modal-content li {
+  padding: 10px 5px;
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+.booking-modal-content li::marker {
+  color: #5ba80f;
+  font-weight: bold;
+}
+
+.booking-modal-content button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 11px 30px;
+
+  background-color: #5ba80f;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 16px;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.booking-modal-content button:hover {
+  background-color: #47850b;
+  transform: scale(1.05);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
