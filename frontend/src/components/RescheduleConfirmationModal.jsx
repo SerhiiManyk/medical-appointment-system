@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./RescheduleConfirmationModal.css";
+import API_URL from "../utils/api";
 
 function RescheduleConfirmationModal({
   appointment,
@@ -15,9 +16,9 @@ function RescheduleConfirmationModal({
     setIsSubmitting(true);
     setError("");
     try {
-      const url = `http://localhost:8080/api/appointments/${appointment.id}/reschedule?timeSlotId=${selectedSlot.id}`;
+      const url = `${API_URL}/api/appointments/${appointment.id}/reschedule?timeSlotId=${selectedSlot.id}`;
 
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
         credentials: "include",
       });
 

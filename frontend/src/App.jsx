@@ -7,6 +7,7 @@ import EditProfile from "./components/EditProfile";
 import Doctors from "./components/Doctors";
 import { translations } from "./translations";
 import Appointments from "./components/Appointments";
+import API_URL from "./utils/api";
 
 function App() {
   const [language, setLanguage] = useState("en");
@@ -22,7 +23,7 @@ function App() {
   useEffect(() => {
     async function checkSession() {
       try {
-        const response = await fetch("http://localhost:8080/api/auth/me", {
+        const response = await fetch(`${API_URL}/api/auth/me`, {
           method: "GET",
           credentials: "include",
         });
@@ -54,7 +55,7 @@ function App() {
 
   async function handleLogout() {
     try {
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
         credentials: "include",
       });
 
@@ -69,7 +70,7 @@ function App() {
         .find((cookie) => cookie.startsWith("XSRF-TOKEN="));
       const xsrfToken = xsrfCookie?.split("=")[1];
 
-      const response = await fetch("http://localhost:8080/api/auth/logout", {
+      const response = await fetch(`${API_URL}/api/auth/logout`, {
         method: "POST",
         credentials: "include",
         headers: {

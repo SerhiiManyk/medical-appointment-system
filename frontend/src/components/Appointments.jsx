@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import RescheduleAppointmentModal from "./RescheduleAppointmentModal";
 import "./Appointments.css";
+import API_URL from "../utils/api";
 
 function Appointments({ user }) {
   const [appointments, setAppointments] = useState([]);
@@ -13,13 +14,10 @@ function Appointments({ user }) {
       setError("");
 
       try {
-        const response = await fetch(
-          `http://localhost:8080/api/appointments/my`,
-          {
-            method: "GET",
-            credentials: "include",
-          },
-        );
+        const response = await fetch(`${API_URL}/api/appointments/my`, {
+          method: "GET",
+          credentials: "include",
+        });
 
         if (response.status === 401 || response.status === 403) {
           throw new Error("Something wrong. Please try again later");
@@ -48,7 +46,7 @@ function Appointments({ user }) {
     setError("");
 
     try {
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
         credentials: "include",
       });
 
@@ -71,7 +69,7 @@ function Appointments({ user }) {
       }
 
       const response = await fetch(
-        `http://localhost:8080/api/appointments/${appointmentId}/cancel`,
+        `${API_URL}/api/appointments/${appointmentId}/cancel`,
         {
           method: "PATCH",
           credentials: "include",

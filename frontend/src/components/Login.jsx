@@ -1,6 +1,7 @@
 import "./Login.css";
 import { useState } from "react";
 import { imagePath } from "../utils/imagePath";
+import API_URL from "../utils/api";
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -16,7 +17,7 @@ function Login({ onLogin }) {
     setIsLoading(true);
 
     try {
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
         credentials: "include",
       });
       if (!csrfResponse.ok) {
@@ -38,18 +39,15 @@ function Login({ onLogin }) {
 
       const body = JSON.stringify(loginRequest);
 
-      const loginResponse = await fetch(
-        "http://localhost:8080/api/auth/login",
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-            "X-XSRF-TOKEN": xsrfToken,
-          },
-          body: body,
+      const loginResponse = await fetch(`${API_URL}/api/auth/login`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "X-XSRF-TOKEN": xsrfToken,
         },
-      );
+        body: body,
+      });
 
       const responseBody = await loginResponse.json();
 

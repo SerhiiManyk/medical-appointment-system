@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./BookingConfirmationModal.css";
+import API_URL from "../utils/api";
 
 function BookingConfirmationModal({
   doctor,
@@ -29,7 +30,7 @@ function BookingConfirmationModal({
   async function bookAppointment() {
     try {
       setIsSubmitting(true);
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
         credentials: "include",
       });
 
@@ -51,7 +52,7 @@ function BookingConfirmationModal({
         return;
       }
 
-      const response = await fetch("http://localhost:8080/api/appointments", {
+      const response = await fetch(`${API_URL}/api/appointments`, {
         method: "POST",
         credentials: "include",
         headers: {

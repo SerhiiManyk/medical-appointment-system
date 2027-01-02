@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./Doctors.css";
 import AppointmentBookingModal from "./AppointmentBookingModal";
 import { imagePath } from "../utils/imagePath";
+import API_URL from "../utils/api";
 
 const specializationImages = {
   FAMILY_DOCTOR: imagePath("images/familydoctor-iconjpg.jpg"),
@@ -25,7 +26,7 @@ function Doctors({
   const [bookingDoctor, setBookingDoctor] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/doctors")
+    fetch(`${API_URL}/api/doctors`)
       .then((response) => response.json())
       .then((doctors) => {
         setDoctorList(doctors);

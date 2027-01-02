@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_URL from "../utils/api";
 
 function EditProfile({ user, language, translations, onBack, setUser }) {
   const [firstName, setFirstName] = useState(user.firstName);
@@ -73,7 +74,7 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
       updatePatientData.newPassword = newPassword;
     }
 
-    const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+    const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
       credentials: "include",
     });
     if (!csrfResponse.ok) {
@@ -94,18 +95,15 @@ function EditProfile({ user, language, translations, onBack, setUser }) {
       return;
     }
 
-    const response = await fetch(
-      `http://localhost:8080/api/patients/${user.id}`,
-      {
-        method: "PUT",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          "X-XSRF-TOKEN": xsrfToken,
-        },
-        body: JSON.stringify(updatePatientData),
+    const response = await fetch(`${API_URL}/api/patients/${user.id}`, {
+      method: "PUT",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "X-XSRF-TOKEN": xsrfToken,
       },
-    );
+      body: JSON.stringify(updatePatientData),
+    });
     if (!response.ok) {
       const errorData = await response.json();
       console.error("Update failed");

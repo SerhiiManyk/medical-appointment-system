@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Doctors from "./Doctors";
 import "./RescheduleAppointmentModal.css";
+import API_URL from "../utils/api";
 
 function RescheduleAppointmentModal({
   appointment,
@@ -20,7 +21,7 @@ function RescheduleAppointmentModal({
 
       try {
         const response = await fetch(
-          `http://localhost:8080/api/doctors/${appointment.doctorId}/timeslots/schedule`,
+          `${API_URL}/api/doctors/${appointment.doctorId}/timeslots/schedule`,
           {
             method: "GET",
             credentials: "include",

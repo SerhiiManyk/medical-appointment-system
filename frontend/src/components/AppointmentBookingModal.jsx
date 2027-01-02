@@ -3,6 +3,7 @@ import BookingConfirmationModal from "./BookingConfirmationModal";
 import RescheduleConfirmationModal from "./RescheduleConfirmationModal";
 import { useState, useEffect } from "react";
 import { Lock, Ban } from "lucide-react";
+import API_URL from "../utils/api";
 
 function AppointmentBookingModal({
   doctor,
@@ -24,7 +25,7 @@ function AppointmentBookingModal({
 
       try {
         const response = await fetch(
-          `http://localhost:8080/api/doctors/${doctor.id}/timeslots/schedule`,
+          `${API_URL}/api/doctors/${doctor.id}/timeslots/schedule`,
           {
             method: "GET",
             credentials: "include",

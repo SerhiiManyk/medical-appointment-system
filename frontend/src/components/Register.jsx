@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Register.css";
+import API_URL from "../utils/api";
 
 function Register({ language, translations }) {
   const [firstName, setFirstName] = useState("");
@@ -25,7 +26,7 @@ function Register({ language, translations }) {
     };
     setIsLoading(true);
     try {
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch(`${API_URL}/api/auth/csrf`, {
         credentials: "include",
       });
       if (!csrfResponse.ok) {
@@ -40,7 +41,7 @@ function Register({ language, translations }) {
         .find((cookie) => cookie.startsWith("XSRF-TOKEN="))
         .split("=")[1];
 
-      const response = await fetch("http://localhost:8080/api/patients", {
+      const response = await fetch(`${API_URL}/api/patients`, {
         method: "POST",
         credentials: "include",
         headers: {
