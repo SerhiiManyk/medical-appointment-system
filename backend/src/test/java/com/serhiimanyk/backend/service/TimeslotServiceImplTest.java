@@ -205,17 +205,24 @@ public class TimeslotServiceImplTest {
                 )
         );
 
+        LocalDate today = LocalDate.now();
+
         TimeSlot timeSlot1 = new TimeSlot();
         timeSlot1.setId(1L);
         timeSlot1.setDoctor(doctor);
+        timeSlot1.setDate(today);
 
         TimeSlot timeSlot2 = new TimeSlot();
         timeSlot2.setId(2L);
         timeSlot2.setDoctor(doctor);
+        timeSlot2.setDate(today);
 
         List<TimeSlot> timeSlots = List.of(timeSlot1, timeSlot2);
 
-        when(timeSlotRepository.findAllByDoctorId(doctor.getId())).thenReturn(timeSlots);
+        when(timeSlotRepository
+                .findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(
+                        doctor.getId(), today))
+                .thenReturn(timeSlots);
         when(doctorRepository.findByEmail("doctor@test.mail")).thenReturn(Optional.of(doctor));
 
         List<TimeSlot> result = timeslotService.getAllTimeSlotsByDoctorId(doctor.getId());
@@ -223,7 +230,8 @@ public class TimeslotServiceImplTest {
         assertEquals(timeSlots, result);
 
         verify(doctorRepository,times(1)).findByEmail(doctor.getEmail());
-        verify(timeSlotRepository, times(1)).findAllByDoctorId(doctor.getId());
+        verify(timeSlotRepository, times(1)).findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(
+                doctor.getId(), today);
     }
 
     @Test
@@ -237,9 +245,14 @@ public class TimeslotServiceImplTest {
                 )
         );
 
+        LocalDate today = LocalDate.now();
+
         List<TimeSlot> timeSlots = List.of();
 
-        when(timeSlotRepository.findAllByDoctorId(doctor.getId())).thenReturn(timeSlots);
+        when(timeSlotRepository
+                .findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(
+                        doctor.getId(), today))
+                .thenReturn(timeSlots);
         when(doctorRepository.findByEmail("doctor@test.mail")).thenReturn(Optional.of(doctor));
 
         List<TimeSlot> result = timeslotService.getAllTimeSlotsByDoctorId(doctor.getId());
@@ -247,8 +260,8 @@ public class TimeslotServiceImplTest {
         assertEquals(timeSlots, result);
         assertTrue(result.isEmpty());
         verify(doctorRepository,times(1)).findByEmail(doctor.getEmail());
-        verify(timeSlotRepository, times(1)).findAllByDoctorId(doctor.getId());
-
+        verify(timeSlotRepository, times(1)).findAllByDoctorIdAndDateGreaterThanEqualOrderByDateAscStartTimeAsc(
+                doctor.getId(), today);
     }
 
     @Test
